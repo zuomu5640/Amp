@@ -74,9 +74,21 @@ PC ─USB─ TRN BlackPearl（USB DAC、CS43131×2）
 - 初回通電はスピーカーではなくダミー抵抗で行う。
 - BTL 出力の場合、スピーカーの－端子は GND ではない（L/R の－同士やケースに接続しない）。
 
+## NS-B210 の仕様（YAMAHA 公式サイト）
+
+| 項目 | 値 |
+|---|---|
+| インピーダンス | 6Ω |
+| 能率 | 86dB（2.83V/1m） |
+| 定格入力 | 40W |
+| 最大入力 | 120W |
+| 再生周波数帯域 | 75Hz〜35kHz |
+
+出典：[YAMAHA（US）NS-B210 Specs](https://usa.yamaha.com/products/audio_visual/speaker_systems/ns-b210/specs.html)。公式サイトの値。手元の個体の背面ラベルでも念のため確認する。
+
 ## 未確認事項
 
-- NS-B210 のインピーダンス・能率・許容入力（本体背面ラベルで確認）
+- 手元の NS-B210 の背面ラベル表記（公式サイトの値と同じか）
 
 ## 参考：TRN BlackPearl の仕様
 
