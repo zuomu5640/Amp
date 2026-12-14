@@ -9,6 +9,7 @@ PC → TRN BlackPearl（USB DAC）の 4.4mm バランス出力 → 自作アン�
 
 - 仕様・決定事項：`docs/spec.md`（作業前に必ず読む）
 - 工程表：`docs/schedule.md`
+- 使う道具・使わない道具：`docs/claude-tooling.md`（ERC/DRC・データシート・BOM 検査の前に必ず読む）
 - タスク：GitHub Issue
 
 ## 優先順位
@@ -24,8 +25,10 @@ PC → TRN BlackPearl（USB DAC）の 4.4mm バランス出力 → 自作アン�
 
 ## ディレクトリ構成
 
-- `docs/` 仕様書・工程表
+- `docs/` 仕様書・工程表・道具の運用ルール
+- （予定）`docs/datasheets/` データシート PDF
 - （予定）`hardware/` KiCad プロジェクト・ライブラリ
+- `reports/`・`research_notes/` 調査レポートとその元メモ
 
 ## 役割分担
 
@@ -39,3 +42,5 @@ PC → TRN BlackPearl（USB DAC）の 4.4mm バランス出力 → 自作アン�
 - 表面実装部品は JLCPCB の在庫品から選ぶ
 - メーカー推奨回路・推奨レイアウトに従い、独自の工夫は最小限にする
 - 変更は小さな単位でコミットする
+- `.kicad_sch` / `.kicad_pcb` は書き換えない（作図はユーザーが GUI で行う）
+- JLCPCB の在庫・LCSC 番号は推測で断定しない。候補として示し、ユーザーに jlcpcb.com で確認してもらう
