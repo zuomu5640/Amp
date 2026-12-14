@@ -27,7 +27,7 @@ PC → TRN BlackPearl（USB DAC）の 4.4mm バランス出力 → 自作アン�
 
 - `docs/` 仕様書・工程表・道具の運用ルール
 - （予定）`docs/datasheets/` データシート PDF
-- （予定）`hardware/` KiCad プロジェクト・ライブラリ
+- `hardware/` KiCad プロジェクト（ユーザーが作る）・ライブラリ（`hardware/lib/`、使い方は `hardware/lib/README.md`）
 - `reports/`・`research_notes/` 調査レポートとその元メモ
 
 ## 役割分担

@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "amp") (type "KiCad") (uri "${KIPRJMOD}/lib/amp.pretty") (options "") (descr "アンプ基板用のフットプリント（標準ライブラリにないもの）"))
+)
