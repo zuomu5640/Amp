@@ -97,7 +97,7 @@
 
 | 用途 | 数 | 品名・型番 | 店 | 単価 | 在庫 | 備考 |
 |---|---|---|---|---|---|---|
-| ボリューム | 1 | ALPS RK16312A0B85（2連 10kΩ、15A カーブ（対数）、Dカット軸 φ6×20mm、M7 ネジ、基板用ピン端子） | [Digi-Key](https://www.digikey.jp/ja/products/detail/alps-alpine/RK16312A0B85/21721497) | ¥1,239 | 865 | 仕様は [ALPS](https://tech.alpsalpine.com/e/products/detail/RK16312A0B85/) でも確認。ピン端子に線を直接はんだ付けする |
+| ボリューム | 1 | ALPS RK16312A0B85（2連 10kΩ、15A カーブ（対数）、Dカット軸 φ6×20mm、M7 ネジ、基板用ピン端子） | [Digi-Key](https://www.digikey.jp/ja/products/detail/alps-alpine/RK16312A0B85/21721497) | ¥1,239 | 865 | 仕様は [ALPS](https://tech.alpsalpine.com/e/products/detail/RK16312A0B85/) でも確認。ピン端子に線を直接はんだ付けする。**外形（ALPS 公式図面）**：本体 φ16、取付面から後ろ 12.1mm、ブッシュ M7×0.75 長さ 7mm、軸 φ6 長さ 20mm（Dカット幅 4.5、長さ 12）、回り止め突起 φ3（軸中心から 7.5mm、パネルに穴か突起を折る）。基板に直接付ける場合は軸中心が端子列から 12.5mm、端子 6 本 φ1.2 穴（5mm 間隔×2 列、取付面から 3.8mm） |
 | つまみ（**確定**、2026-12-15） | 1 | サトーパーツ K-59-M-AG（φ30×16mm、アルミ削り出し、シルバー、イモネジ固定、天面スピン加工） | [秋月](https://akizukidenshi.com/catalog/g/g112530/) | ¥1,450 | 65 | 寸法と固定方法は合う。**指示線の有無は未確認、仕上げはヘアラインではない**（仕様書の好みとの違いは承知の上で採用）。ケースの高さ 43.6mm に対し、中央に付けると上下に約 6.8mm 余る。外した案 B：Cliff FC7254（φ25、指示線あり、外周ローレット、Digi-Key ¥906） |
 | 電源スイッチ | 1 | 1MS1-T1-B1-M1-Q-N（トグル、28VDC 5A、取付穴 6.35mm） | [秋月](https://akizukidenshi.com/catalog/g/g103774/) | ¥160 | 19,862 | DC 定格が明記されているもの。3 端子のうち 2 端子を使う |
 | DC ジャック | 1 | マル信 MJ-14SH（2.1mm、DC24V 3A、M8 ナット、樹脂ボディ） | [秋月](https://akizukidenshi.com/catalog/g/g131449/) | ¥190 | 1,768 | 定格は[資料](https://akizukidenshi.com/goodsaffix/MJ-14_5_SH.pdf)で確認。よく使われる MJ-10A などは 1A 以下で不可 |
