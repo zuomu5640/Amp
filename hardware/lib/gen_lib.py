@@ -174,17 +174,23 @@ syms.append(full_copy("Regulator_Linear", "MC78L05_SOT89", "78L05_SOT89",
                       {"LCSC": "C71136", "MPN": "78L05G-AB3-R", "Manufacturer": "UTC"}))
 
 # TPA3128D2
-L = [("input", "MODSEL", "1"), ("input", "~{SDZ}", "2"), ("open_collector", "~{FAULTZ}", "3"), ("input", "MUTE", "12"), None,
-     ("input", "RINP", "4"), ("input", "RINN", "5"), ("input", "LINP", "10"), ("input", "LINN", "11"), None,
-     ("input", "PLIMIT", "6"), ("input", "GAIN/SLV", "8"), ("power_out", "GVDD", "7"), ("bidirectional", "SYNC", "16"), None,
-     ("input", "AM0", "15"), ("input", "AM1", "14"), ("input", "AM2", "13")]
-R = [("power_in", "PVCC", "18"), ("power_in", "PVCC", "19"), ("power_in", "PVCC", "31"), ("power_in", "PVCC", "32"), ("power_in", "AVCC", "17"), None,
-     ("passive", "BSPL", "24"), ("output", "OUTPL", "23"), ("output", "OUTNL", "21"), ("passive", "BSNL", "20"), None,
-     ("passive", "BSPR", "30"), ("output", "OUTPR", "29"), ("output", "OUTNR", "27"), ("passive", "BSNR", "26"), None, None, None]
+# 回路図で線を素直に引けるように、ピンを機能ごとに並べる（番号は実物どおり）
+# 左：制御 → 入力（4 行おき）→ ゲイン・GVDD・SYNC → GND に落とす設定ピン。右：出力 4 系統（BS の 3 行下に OUT、10 行おき）。上：電源
+def rows(n, d):
+    r = [None] * n
+    for k, v in d.items(): r[k] = v
+    return r
+L = rows(41, {3: ("input", "~{SDZ}", "2"), 4: ("open_collector", "~{FAULTZ}", "3"),
+              7: ("input", "LINP", "10"), 11: ("input", "LINN", "11"), 15: ("input", "RINP", "4"), 19: ("input", "RINN", "5"),
+              23: ("input", "GAIN/SLV", "8"), 27: ("input", "PLIMIT", "6"), 28: ("power_out", "GVDD", "7"), 32: ("bidirectional", "SYNC", "16"),
+              36: ("input", "MUTE", "12"), 37: ("input", "MODSEL", "1"), 38: ("input", "AM0", "15"), 39: ("input", "AM1", "14"), 40: ("input", "AM2", "13")})
+R = rows(41, {4: ("passive", "BSPL", "24"), 7: ("output", "OUTPL", "23"), 14: ("passive", "BSNL", "20"), 17: ("output", "OUTNL", "21"),
+              24: ("passive", "BSPR", "30"), 27: ("output", "OUTPR", "29"), 34: ("passive", "BSNR", "26"), 37: ("output", "OUTNR", "27")})
+T = [("power_in", "PVCC", "18"), ("power_in", "PVCC", "19"), ("power_in", "PVCC", "31"), ("power_in", "PVCC", "32"), ("power_in", "AVCC", "17")]
 B = [("power_in", "GND", "9"), ("power_in", "GND", "22"), ("power_in", "GND", "25"), ("power_in", "GND", "28"), ("passive", "EP", "33")]
 syms.append(ic("TPA3128D2DAP", "U", "TPA3128D2", "Package_SO:HTSSOP-32-1EP_6.1x11mm_P0.65mm_EP5.2x11mm_Mask4.11x4.36mm_ThermalVias",
                "C473362", "TPA3128D2DAPR", "Texas Instruments", "2×30W D級アンプ HTSSOP-32 PowerPAD（EP=33 は GND へ）",
-               "https://www.ti.com/lit/ds/symlink/tpa3128d2.pdf", "class-D amplifier", L, R, B, w=20.32))
+               "https://www.ti.com/lit/ds/symlink/tpa3128d2.pdf", "class-D amplifier", L, R, B, top=T, w=25.4))
 # TPS3808 DRV (WSON-6) — ピン番号は SOT-23 版と違う
 L = [("power_in", "VDD", "1"), ("input", "SENSE", "2"), ("passive", "CT", "3"), ("input", "~{MR}", "4")]
 R = [("open_collector", "~{RESET}", "6"), None, None, None]

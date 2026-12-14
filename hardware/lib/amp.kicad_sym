@@ -4484,7 +4484,7 @@
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U"
-			(at -10.16 26.669999999999998 0)
+			(at -12.7 57.150000000000006 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4495,7 +4495,7 @@
 			)
 		)
 		(property "Value" "TPA3128D2"
-			(at -10.16 -35.56 0)
+			(at -12.7 -63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4584,8 +4584,8 @@
 		)
 		(symbol "TPA3128D2DAP_0_1"
 			(rectangle
-				(start -10.16 25.4)
-				(end 10.16 -27.940000000000005)
+				(start -12.7 55.88)
+				(end 12.7 -55.88)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -4597,25 +4597,7 @@
 		)
 		(symbol "TPA3128D2DAP_1_1"
 			(pin input line
-				(at -15.24 22.86 0)
-				(length 5.08)
-				(name "MODSEL"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at -15.24 20.32 0)
+				(at -17.78 45.72 0)
 				(length 5.08)
 				(name "~{SDZ}"
 					(effects
@@ -4633,7 +4615,7 @@
 				)
 			)
 			(pin open_collector line
-				(at -15.24 17.78 0)
+				(at -17.78 43.18 0)
 				(length 5.08)
 				(name "~{FAULTZ}"
 					(effects
@@ -4651,61 +4633,7 @@
 				)
 			)
 			(pin input line
-				(at -15.24 15.24 0)
-				(length 5.08)
-				(name "MUTE"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "12"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at -15.24 10.16 0)
-				(length 5.08)
-				(name "RINP"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "4"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at -15.24 7.62 0)
-				(length 5.08)
-				(name "RINN"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "5"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at -15.24 5.08 0)
+				(at -17.78 35.56 0)
 				(length 5.08)
 				(name "LINP"
 					(effects
@@ -4723,7 +4651,7 @@
 				)
 			)
 			(pin input line
-				(at -15.24 2.54 0)
+				(at -17.78 25.4 0)
 				(length 5.08)
 				(name "LINN"
 					(effects
@@ -4741,16 +4669,16 @@
 				)
 			)
 			(pin input line
-				(at -15.24 -2.54 0)
+				(at -17.78 15.24 0)
 				(length 5.08)
-				(name "PLIMIT"
+				(name "RINP"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "6"
+				(number "4"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -4759,7 +4687,25 @@
 				)
 			)
 			(pin input line
-				(at -15.24 -5.08 0)
+				(at -17.78 5.08 0)
+				(length 5.08)
+				(name "RINN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -17.78 -5.08 0)
 				(length 5.08)
 				(name "GAIN/SLV"
 					(effects
@@ -4776,8 +4722,26 @@
 					)
 				)
 			)
+			(pin input line
+				(at -17.78 -15.24 0)
+				(length 5.08)
+				(name "PLIMIT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
 			(pin power_out line
-				(at -15.24 -7.62 0)
+				(at -17.78 -17.78 0)
 				(length 5.08)
 				(name "GVDD"
 					(effects
@@ -4795,7 +4759,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at -15.24 -10.16 0)
+				(at -17.78 -27.94 0)
 				(length 5.08)
 				(name "SYNC"
 					(effects
@@ -4813,7 +4777,43 @@
 				)
 			)
 			(pin input line
-				(at -15.24 -15.24 0)
+				(at -17.78 -38.1 0)
+				(length 5.08)
+				(name "MUTE"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -17.78 -40.64 0)
+				(length 5.08)
+				(name "MODSEL"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -17.78 -43.18 0)
 				(length 5.08)
 				(name "AM0"
 					(effects
@@ -4831,7 +4831,7 @@
 				)
 			)
 			(pin input line
-				(at -15.24 -17.78 0)
+				(at -17.78 -45.72 0)
 				(length 5.08)
 				(name "AM1"
 					(effects
@@ -4849,7 +4849,7 @@
 				)
 			)
 			(pin input line
-				(at -15.24 -20.32 0)
+				(at -17.78 -48.26 0)
 				(length 5.08)
 				(name "AM2"
 					(effects
@@ -4866,98 +4866,8 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 15.24 22.86 180)
-				(length 5.08)
-				(name "PVCC"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "18"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at 15.24 20.32 180)
-				(length 5.08)
-				(name "PVCC"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "19"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at 15.24 17.78 180)
-				(length 5.08)
-				(name "PVCC"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "31"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at 15.24 15.24 180)
-				(length 5.08)
-				(name "PVCC"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "32"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at 15.24 12.7 180)
-				(length 5.08)
-				(name "AVCC"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "17"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
 			(pin passive line
-				(at 15.24 7.62 180)
+				(at 17.78 43.18 180)
 				(length 5.08)
 				(name "BSPL"
 					(effects
@@ -4975,7 +4885,7 @@
 				)
 			)
 			(pin output line
-				(at 15.24 5.08 180)
+				(at 17.78 35.56 180)
 				(length 5.08)
 				(name "OUTPL"
 					(effects
@@ -4992,8 +4902,26 @@
 					)
 				)
 			)
+			(pin passive line
+				(at 17.78 17.78 180)
+				(length 5.08)
+				(name "BSNL"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "20"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
 			(pin output line
-				(at 15.24 2.54 180)
+				(at 17.78 10.16 180)
 				(length 5.08)
 				(name "OUTNL"
 					(effects
@@ -5011,25 +4939,7 @@
 				)
 			)
 			(pin passive line
-				(at 15.24 0.0 180)
-				(length 5.08)
-				(name "BSNL"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "20"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 15.24 -5.08 180)
+				(at 17.78 -7.62 180)
 				(length 5.08)
 				(name "BSPR"
 					(effects
@@ -5047,7 +4957,7 @@
 				)
 			)
 			(pin output line
-				(at 15.24 -7.62 180)
+				(at 17.78 -15.24 180)
 				(length 5.08)
 				(name "OUTPR"
 					(effects
@@ -5064,26 +4974,8 @@
 					)
 				)
 			)
-			(pin output line
-				(at 15.24 -10.16 180)
-				(length 5.08)
-				(name "OUTNR"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "27"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
 			(pin passive line
-				(at 15.24 -12.7 180)
+				(at 17.78 -33.02 180)
 				(length 5.08)
 				(name "BSNR"
 					(effects
@@ -5100,8 +4992,26 @@
 					)
 				)
 			)
+			(pin output line
+				(at 17.78 -40.64 180)
+				(length 5.08)
+				(name "OUTNR"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "27"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
 			(pin power_in line
-				(at -5.08 -33.02 90)
+				(at -5.08 -60.96 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -5119,7 +5029,7 @@
 				)
 			)
 			(pin power_in line
-				(at -2.54 -33.02 90)
+				(at -2.54 -60.96 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -5137,7 +5047,7 @@
 				)
 			)
 			(pin power_in line
-				(at 0.0 -33.02 90)
+				(at 0.0 -60.96 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -5155,7 +5065,7 @@
 				)
 			)
 			(pin power_in line
-				(at 2.54 -33.02 90)
+				(at 2.54 -60.96 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -5173,7 +5083,7 @@
 				)
 			)
 			(pin passive line
-				(at 5.08 -33.02 90)
+				(at 5.08 -60.96 90)
 				(length 5.08)
 				(name "EP"
 					(effects
@@ -5183,6 +5093,96 @@
 					)
 				)
 				(number "33"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -5.08 60.96 270)
+				(length 5.08)
+				(name "PVCC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "18"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -2.54 60.96 270)
+				(length 5.08)
+				(name "PVCC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "19"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0.0 60.96 270)
+				(length 5.08)
+				(name "PVCC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "31"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 2.54 60.96 270)
+				(length 5.08)
+				(name "PVCC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "32"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 5.08 60.96 270)
+				(length 5.08)
+				(name "AVCC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "17"
 					(effects
 						(font
 							(size 1.27 1.27)

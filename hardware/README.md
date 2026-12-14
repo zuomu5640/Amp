@@ -1,23 +1,26 @@
 # hardware — KiCad プロジェクト
 
-- `amp.kicad_pro` / `amp.kicad_sch`：回路図（A2・1 枚）。ユーザーの依頼で Claude が `gen_sch.py` で生成した（2026-12-15）。
+- `amp.kicad_pro` / `amp.kicad_sch`：回路図（A3・1 枚）。`amp.pdf` はその PDF。ユーザーの依頼で Claude が `gen_sch.py` で生成した（2026-12-15）。
 - `lib/`：プロジェクト専用ライブラリ（シンボル・フットプリント）。説明は `lib/README.md`。
 - `gen_sch.py`：回路図の生成スクリプト。接続は `docs/circuit.md` と TI EVM（SLOU457）の回路図に基づく。
-- `check_netlist.py`：生成した回路図のネットリストと、意図した接続とを照合するスクリプト。
+- `check_netlist.py`：生成した回路図のネットリストと、正解データ `intended_nets.json` とを照合するスクリプト。
 
 ## 回路図の作り方
 
-- 部品は機能ブロックごとに並べた：電源入力、入力と差動受け、オペアンプ電源、ポップ音対策、パワーアンプ。
-- 配線は主にネットラベルでつないでいる。ピンごとに短い線を出し、ラベルを付けている。
-- GND、+24V、+5V は電源記号でつないでいる。
-- 直列の部品は線で直結している。スナバ、ゾーベル、SYNC の RC、VREF と SENSE の分圧がこれにあたる。
+人が読んで接続と意図が分かることを優先している（A3・1 枚）。
+
+- 信号は左から右へ流れる：4.4mm ジャック → 差動受け → ボリューム → パワーアンプ → 出力フィルタ → スピーカー端子。
+- 配線は線で直接つないでいる。ネットラベルは、ブロックをまたぐ VREF（中点電圧）と SDZ（起動信号）の 2 種類だけ。GND、+24V、+5V は電源記号。
+- 部品は役割ごとにまとめて並べている。出力は 4 系統とも、ブートストラップ → スナバ → LC フィルタ → ゾーベル の順。
+- 各ブロックに、値の根拠や配置の注意を短い注記で書いている（ゲイン、しきい値、パスコンを置くピンなど）。
+- TPA3128D2 のシンボルは、線を素直に引けるようにピンを機能ごとに並べている（番号は実物どおり）。
 - 使わないピンには未接続マークを付けた（ジャックの B/TC、TPS3808 の MR）。
 - 部品は `amp:` ライブラリのものを使っている。LCSC 番号、MPN、フットプリントはシンボルに入っている。
 - 次の部品はパネル側への配線用で、フットプリントを `gen_sch.py` の中で指定している。
   - J1（DC ジャック）、J2（電源スイッチ）、J6・J7（スピーカー）：はんだ付け線
   - J3（LED）：JST XH 2P
   - J5（ボリューム）：JST XH 5P
-- J2 は電源スイッチへの 2 本の線で、1=+24V、2=VIN_F。スイッチなので向きはない。
+- `intended_nets.json` は、全ピンの接続先を書いた正解データ。`docs/circuit.md` から起こし、検証エージェントがデータシート・評価基板の回路図と照合済み。図の描き方を変えても、これと一致することを確かめる。
 
 ## 作り直しと検査
 
@@ -26,10 +29,10 @@
 ```sh
 cd hardware
 python -I -X utf8 lib/gen_lib.py lib           # ライブラリ
-AMP_SCRATCH=<作業フォルダ> python -I -X utf8 gen_sch.py   # 回路図＋intended_nets.json
+python -I -X utf8 gen_sch.py                    # 回路図
 kicad-cli sch erc --format json --severity-all --exit-code-violations -o <作業フォルダ>/erc.json amp.kicad_sch
 kicad-cli sch export netlist --format kicadsexpr -o <作業フォルダ>/amp.net amp.kicad_sch
-python -I -X utf8 check_netlist.py <作業フォルダ>/amp.net <作業フォルダ>/intended_nets.json
+python -I -X utf8 check_netlist.py <作業フォルダ>/amp.net intended_nets.json
 ```
 
 2026-12-15 の結果は次のとおり。

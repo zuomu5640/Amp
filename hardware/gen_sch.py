@@ -1,8 +1,9 @@
 # 回路図（hardware/amp.kicad_sch）を生成するスクリプト
 # 使い方: python gen_sch.py   （hardware/ で実行）
 # 接続は docs/circuit.md と TI EVM（SLOU457 Figure 4）に従う。
-# 各ピンから短い線を出し、ネット名のラベル（GND・+24V・+5V は電源シンボル）でつなぐ方式。
-import io, re, uuid, os, json
+# 信号の流れに沿って左から右へ部品を並べ、線で直接つなぐ。ラベルはブロックをまたぐ VREF と SDZ だけ。
+# 座標の単位は 2.54mm（1 マス）。接続の正しさは check_netlist.py で intended_nets.json と照合する。
+import io, re, uuid, os, json, math
 
 KI = "C:/Program Files/KiCad/10.0/share/kicad"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -73,305 +74,345 @@ def field(flat, k):
     m = re.search(r'\(property "%s" "((?:[^"\\]|\\.)*)"' % re.escape(k), flat)
     return m.group(1) if m else ""
 
-# ------------------------------------------------------------ 回路図の部品
+# ------------------------------------------------------------ 描画の部品
 used_libs = {}
-items = []          # 出力するテキスト片
-netlist = {}        # (ref, pin) -> net   検証用
+items = []
 placed_refs = []
-pwr_count = [0]
+pin_pts = []        # ピン端・電源記号の位置（mm）
+wires = []          # ((x0,y0),(x1,y1)) mm
+cnt = {"pwr": 0, "flg": 0, "w": 0, "nc": 0, "lbl": 0, "txt": 0}
+U = 2.54
+def mm(v): return round(v * U, 2)
 
-import math
 def rot(px, py, a):
     r = math.radians(a)
     return (round(px * math.cos(r) - py * math.sin(r), 4), round(px * math.sin(r) + py * math.cos(r), 4))
 
-def g(v): return round(round(v / 1.27) * 1.27, 2)
-
-POWER = {"GND": "GND", "+24V": "+24V", "+5V": "+5V"}
-
-def label(net, x, y, d, key):
-    """(x,y) にネット net を付ける。d は外向きの方向 (dx,dy)（画面座標）"""
-    if net in POWER:
-        # 電源シンボル。GND は図形が下向き、+V は上向きが基本
-        if net == "GND":
-            a = {(0, 1): 0, (1, 0): 90, (0, -1): 180, (-1, 0): 270}[d]
-        else:
-            a = {(0, -1): 0, (-1, 0): 90, (0, 1): 180, (1, 0): 270}[d]
-        pwr_count[0] += 1
-        place_power(POWER[net], x, y, a, f"#PWR{pwr_count[0]:03d}", key)
-        return
-    a, j = {(1, 0): (0, "left bottom"), (-1, 0): (180, "right bottom"), (0, -1): (90, "left bottom"), (0, 1): (270, "right bottom")}[d]
-    items.append(f'\t(label {q(net)}\n\t\t(at {x} {y} {a})\n\t\t(effects\n\t\t\t(font\n\t\t\t\t(size 1.27 1.27)\n\t\t\t)\n\t\t\t(justify {j})\n\t\t)\n\t\t(uuid "{uid("lbl", key)}")\n\t)\n')
-
-def wire(x0, y0, x1, y1, key):
-    items.append(f'\t(wire\n\t\t(pts\n\t\t\t(xy {x0} {y0}) (xy {x1} {y1})\n\t\t)\n\t\t(stroke\n\t\t\t(width 0)\n\t\t\t(type default)\n\t\t)\n\t\t(uuid "{uid("w", key)}")\n\t)\n')
-
-def nc(x, y, key):
-    items.append(f'\t(no_connect\n\t\t(at {x} {y})\n\t\t(uuid "{uid("nc", key)}")\n\t)\n')
-
-def prop_txt(k, v, x, y, a=0, hide=True):
+def prop_txt(k, v, x, y, a=0, hide=True, justify=None):
     h = "\n\t\t\t(hide yes)" if hide else ""
-    return f'\t\t(property {q(k)} {q(v)}\n\t\t\t(at {x} {y} {a}){h}\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n'
+    j = f"\n\t\t\t\t(justify {justify})" if justify else ""
+    return f'\t\t(property {q(k)} {q(v)}\n\t\t\t(at {x} {y} {a}){h}\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t){j}\n\t\t\t)\n\t\t)\n'
 
-def symbol_inst(lib_id, x, y, a, unit, ref, flat, pins, key, vis=None, in_bom=True, rotation=0):
-    vis = vis or {}
-    s = (f'\t(symbol\n\t\t(lib_id {q(lib_id)})\n\t\t(at {x} {y} {a})\n\t\t(unit {unit})\n\t\t(exclude_from_sim no)\n'
-         f'\t\t(in_bom {"yes" if in_bom else "no"})\n\t\t(on_board {"yes" if in_bom else "no"})\n\t\t(dnp no)\n\t\t(uuid "{uid("sym", key)}")\n')
-    for k in ["Reference", "Value", "Footprint", "Datasheet", "Description", "LCSC", "MPN", "Manufacturer"]:
-        v = ref if k == "Reference" else field(flat, k)
-        if k in ("LCSC", "MPN", "Manufacturer") and not re.search(r'\(property "%s"' % k, flat):
-            continue
-        if k in vis:
-            px, py = vis[k]; s += prop_txt(k, v, round(x + px, 2), round(y + py, 2), 90 if rotation in (90, 270) else 0, hide=False)
-        else:
-            s += prop_txt(k, v, x, y)
-    for p in pins:
-        s += f'\t\t(pin {q(p)}\n\t\t\t(uuid "{uid("pin", key, p)}")\n\t\t)\n'
-    s += (f'\t\t(instances\n\t\t\t(project "amp"\n\t\t\t\t(path "/{ROOT}"\n\t\t\t\t\t(reference {q(ref)})\n\t\t\t\t\t(unit {unit})\n'
-          f'\t\t\t\t)\n\t\t\t)\n\t\t)\n\t)\n')
-    items.append(s)
+FP_OVERRIDE = {}
+VALUE_OVERRIDE = {}
 
-def place_power(name, x, y, a, ref, key):
-    lid = f"power:{name}"
-    if lid not in used_libs: used_libs[lid] = flatten("power", name)
-    flat = used_libs[lid]
-    vis = {"Value": {0: (0, 3.81), 90: (3.81, 0), 180: (0, -3.81), 270: (-3.81, 0)}[a] if name == "GND" else
-           {0: (0, -3.81), 90: (-3.81, 0), 180: (0, 3.81), 270: (3.81, 0)}[a]}
-    symbol_inst(lid, x, y, a, 1, ref, flat, ["1"], ("pwr", key), vis={"Value": vis["Value"]})
-
-DIRECT = {}   # ("W", 名前) で指定したピン端 → 後でまとめて線でつなぐ
-
-def junction(x, y, key):
-    items.append(f'\t(junction\n\t\t(at {x} {y})\n\t\t(diameter 0)\n\t\t(color 0 0 0 0)\n\t\t(uuid "{uid("j", key)}")\n\t)\n')
-
-def place(ref, lib_id, x, y, a=0, nets=None, unit=1, stub=2.54, vis=None):
-    """部品を置き、各ピンに短い線とネットを付ける。
-    nets: {ピン番号: ネット名 / None（未接続）/ ("W", 名前)（同じ名前のピン同士を線で直結）}"""
+def put(ref, lib_id, x, y, a=0, unit=1, mirror=False, vis=None, in_bom=True):
+    """部品を (x, y)（マス）に置く。戻り値: {ピン番号: (x, y)}（マス）。
+    vis: {"Reference"/"Value": (dx, dy[, 寄せ])}（マス、部品中心から）"""
     libname, name = lib_id.split(":")
     if lib_id not in used_libs: used_libs[lib_id] = flatten(libname, name)
     flat = used_libs[lib_id]
     allp = pins_of(flat)
     pins = allp.get(0, []) + allp.get(unit, [])
-    x, y = g(x), g(y)
-    ends = []   # (num, net, X, Y, d)
-    allpins = []
+    X, Y = mm(x), mm(y)
+    out = {}
     for num, pname, px, py, pa, ptype in pins:
-        dx, dy = rot(px, py, a)
-        X, Y = round(x + dx, 2), round(y - dy, 2)
-        ox, oy = rot(math.cos(math.radians(pa)), math.sin(math.radians(pa)), a)
-        d = (-int(round(ox)), int(round(oy)))   # 外向き（画面座標、y 下向き）
-        allpins.append((X, Y, d))
-        net = (nets or {}).get(num, "__missing__")
-        assert net != "__missing__", (ref, num, pname)
-        key = (ref, unit, num)
-        if net is None:
-            nc(X, Y, key); netlist[(ref, num)] = None; continue
-        if isinstance(net, tuple):
-            DIRECT.setdefault(net[1], []).append((X, Y, key, len(net) > 2)); netlist[(ref, num)] = net[1]; continue
-        netlist[(ref, num)] = net
-        ends.append((num, net, X, Y, d))
-    occupied = {(round(X, 2), round(Y, 2)) for _, _, X, Y, _ in ends}
-    done = set()
-    for num, net, X, Y, d in ends:
-        if num in done: continue
-        key = (ref, unit, num)
-        if net not in POWER:
-            X2, Y2 = round(X + d[0] * stub, 2), round(Y + d[1] * stub, 2)
-            wire(X, Y, X2, Y2, key); label(net, X2, Y2, d, key); done.add(num); continue
-        # 同じ側で隣り合う、同じ電源ネットのピンをまとめる
-        step = (abs(d[1]) * 2.54, abs(d[0]) * 2.54)   # 側面に沿った方向
-        grp = [(num, X, Y)]
-        for sgn in (1, -1):
-            cx, cy = X, Y
-            while True:
-                cx, cy = round(cx + sgn * step[0], 2), round(cy + sgn * step[1], 2)
-                m = [e for e in ends if e[1] == net and e[4] == d and abs(e[2] - cx) < 0.01 and abs(e[3] - cy) < 0.01]
-                if not m: break
-                grp.append((m[0][0], cx, cy))
-        grp.sort(key=lambda t: (t[1], t[2]))
-        pts = []
-        for n_, gx, gy in grp:
-            gx2, gy2 = round(gx + d[0] * stub, 2), round(gy + d[1] * stub, 2)
-            wire(gx, gy, gx2, gy2, (ref, unit, n_)); pts.append((gx2, gy2)); done.add(n_)
-        for k_ in range(len(pts) - 1):
-            wire(*pts[k_], *pts[k_ + 1], (ref, unit, "chain", grp[k_][0]))
-            if 0 < k_: junction(*pts[k_], (ref, unit, "jc", grp[k_][0]))
-        if len(pts) > 2: junction(*pts[-2], (ref, unit, "jc2", grp[-2][0]))
-        # 電源記号の位置：横向きのピンは、列の端から直角に 1 マス出して立てる（隣のピンが無い側）
-        kk = (ref, unit, "pw", grp[0][0])
-        if d[1] == 0:
-            dirn = 1 if net == "GND" else -1          # GND は下、他は上に立てる（記号が逆さにならない向き）
-            ex, ey = pts[-1] if dirn == 1 else pts[0]
-            pinx = round(ex - d[0] * stub, 2)
-            blocked = any(abs(px_ - pinx) < 0.01 and 0 < (py_ - ey) * dirn <= 7.63 and dd == d for px_, py_, dd in allpins)
-            if not blocked:
-                ny = round(ey + dirn * 2.54, 2)
-                wire(ex, ey, ex, ny, kk); label(net, ex, ny, (0, dirn), kk); continue
-            # 隣のピンが近い：隣のラベルより外まで横に引き出す
-            ex, ey = pts[0]
-            ex2 = round(ex + d[0] * 12.7, 2); wire(ex, ey, ex2, ey, kk); label(net, ex2, ey, d, kk); continue
-        label(net, *pts[0], d, kk)
+        if mirror:
+            assert a == 0
+            dx, dy = -px, py
+        else:
+            dx, dy = rot(px, py, a)
+        pt = (round(X + dx, 2), round(Y - dy, 2))
+        pin_pts.append(pt)
+        out[num] = (round(pt[0] / U, 3), round(pt[1] / U, 3))
+    key = (ref, unit)
+    s = (f'\t(symbol\n\t\t(lib_id {q(lib_id)})\n\t\t(at {X} {Y} {a})\n' + ('\t\t(mirror y)\n' if mirror else '') +
+         f'\t\t(unit {unit})\n\t\t(exclude_from_sim no)\n'
+         f'\t\t(in_bom {"yes" if in_bom else "no"})\n\t\t(on_board {"yes" if in_bom else "no"})\n\t\t(dnp no)\n\t\t(uuid "{uid("sym", key)}")\n')
+    vis = vis or {}
+    for k in ["Reference", "Value", "Footprint", "Datasheet", "Description", "LCSC", "MPN", "Manufacturer"]:
+        v = ref if k == "Reference" else field(flat, k)
+        if k == "Value" and ref in VALUE_OVERRIDE: v = VALUE_OVERRIDE[ref]
+        if k == "Footprint" and ref in FP_OVERRIDE: v = FP_OVERRIDE[ref]
+        if k in ("LCSC", "MPN", "Manufacturer") and not re.search(r'\(property "%s"' % k, flat):
+            continue
+        if k in vis:
+            t = vis[k]
+            # 回転した部品でも文字は横書きにする。回転・反転時は寄せが入れ替わるので中央寄せだけ使う
+            just = t[2] if len(t) > 2 and a == 0 and not mirror else None
+            s += prop_txt(k, v, round(X + t[0] * U, 2), round(Y + t[1] * U, 2), 90 if a in (90, 270) else 0, hide=False, justify=just)
+        else:
+            s += prop_txt(k, v, X, Y)
+    for pnum in [p_[0] for p_ in pins]:
+        s += f'\t\t(pin {q(pnum)}\n\t\t\t(uuid "{uid("pin", key, pnum)}")\n\t\t)\n'
+    s += (f'\t\t(instances\n\t\t\t(project "amp"\n\t\t\t\t(path "/{ROOT}"\n\t\t\t\t\t(reference {q(ref)})\n\t\t\t\t\t(unit {unit})\n'
+          f'\t\t\t\t)\n\t\t\t)\n\t\t)\n\t)\n')
+    items.append(s)
+    if not ref.startswith("#"): placed_refs.append((ref, lib_id, unit))
+    return out
+
+def W(*pts):
+    """折れ線（マス）。各区間は水平か垂直"""
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        a, b = (mm(x0), mm(y0)), (mm(x1), mm(y1))
+        assert a != b and (a[0] == b[0] or a[1] == b[1]), ("斜めの線", pts)
+        cnt["w"] += 1
+        wires.append((a, b))
+        items.append(f'\t(wire\n\t\t(pts\n\t\t\t(xy {a[0]} {a[1]}) (xy {b[0]} {b[1]})\n\t\t)\n\t\t(stroke\n\t\t\t(width 0)\n\t\t\t(type default)\n\t\t)\n\t\t(uuid "{uid("w", cnt["w"])}")\n\t)\n')
+
+def PWR(net, pt, d=None):
+    """電源記号。d: 記号が向く方向（省略時は GND=下、それ以外=上）"""
+    x, y = pt
+    if d is None: d = "D" if net == "GND" else "U"
+    a = ({"D": 0, "R": 90, "U": 180, "L": 270} if net == "GND" else {"U": 0, "L": 90, "D": 180, "R": 270})[d]
+    off = {"D": (0, 1.6), "U": (0, -1.6), "L": (-2.2, 0), "R": (2.2, 0)}[d]
+    cnt["pwr"] += 1
+    put(f"#PWR{cnt['pwr']:03d}", f"power:{net}", x, y, a, vis={"Value": off})
+
+def FLAG(pt):
+    cnt["flg"] += 1
+    put(f"#FLG{cnt['flg']:02d}", "power:PWR_FLAG", pt[0], pt[1], 0)
+
+def NC(pt):
+    cnt["nc"] += 1
+    items.append(f'\t(no_connect\n\t\t(at {mm(pt[0])} {mm(pt[1])})\n\t\t(uuid "{uid("nc", cnt["nc"])}")\n\t)\n')
+
+def LBL(net, pt, d="R"):
+    a, j = {"R": (0, "left bottom"), "L": (180, "right bottom")}[d]
+    cnt["lbl"] += 1
+    pin_pts.append((mm(pt[0]), mm(pt[1])))
+    items.append(f'\t(label {q(net)}\n\t\t(at {mm(pt[0])} {mm(pt[1])} {a})\n\t\t(effects\n\t\t\t(font\n\t\t\t\t(size 1.27 1.27)\n\t\t\t)\n\t\t\t(justify {j})\n\t\t)\n\t\t(uuid "{uid("lbl", cnt["lbl"])}")\n\t)\n')
+
+def TXT(t, x, y, size=1.27, bold=False):
+    cnt["txt"] += 1
+    b = "\n\t\t\t\t(bold yes)" if bold else ""
+    items.append(f'\t(text {q(t)}\n\t\t(exclude_from_sim no)\n\t\t(at {mm(x)} {mm(y)} 0)\n\t\t(effects\n\t\t\t(font\n\t\t\t\t(size {size} {size}){b}\n\t\t\t)\n\t\t\t(justify left bottom)\n\t\t)\n\t\t(uuid "{uid("txt", cnt["txt"])}")\n\t)\n')
+
+def TITLE(t, x, y): TXT(t, x, y, 2.0, True)
+
+def two(ref, lid, x, y, p1="T", vis=None):
+    """2 端子部品。p1: 1 番ピンの向き T=上 B=下 L=左 R=右。(x, y) は部品の中心。戻り値 (1 番ピン, 2 番ピン)"""
+    a = {"T": 0, "B": 180, "L": 90, "R": 270}[p1]
+    cap = lid.split(":")[1].startswith("C")
     if vis is None:
-        vis = {"Reference": (0, -3.81), "Value": (0, 3.81)} if a in (90, 270) else {"Reference": (3.81, -1.27), "Value": (3.81, 1.27)}
-    symbol_inst(lib_id, x, y, a, unit, ref, flat, [p[0] for p in pins], (ref, unit), vis=vis, rotation=a)
-    placed_refs.append((ref, lib_id, unit))
+        if p1 in "TB":
+            vis = {"Reference": (1.1, -0.5, "left"), "Value": (1.1, 0.5, "left")} if p1 == "T" else {"Reference": (2.6, -0.5), "Value": (2.6, 0.5)}
+        else:
+            o = 1.4 if cap else 1.0
+            vis = {"Reference": (0, -o), "Value": (0, o)}
+    p = put(ref, lid, x, y, a, vis=vis)
+    return p["1"], p["2"]
 
-def connect_direct():
-    for name, pts in DIRECT.items():
-        assert len(pts) >= 2, name
-        for (x0, y0, k0, _), (x1, y1, k1, _) in zip(pts, pts[1:]):
-            if x0 == x1 or y0 == y1:
-                wire(x0, y0, x1, y1, ("d", k0, k1))
-            else:   # L 字
-                wire(x0, y0, x0, y1, ("d1", k0, k1)); wire(x0, y1, x1, y1, ("d2", k0, k1))
-        if any(p[3] for p in pts):   # 他の場所とラベルでつながるネット：最初のピン端に 1 つだけラベル
-            label(name, pts[0][0], pts[0][1], (-1, 0), ("dl", name))
-
-def text(t, x, y, size=2.0):
-    items.append(f'\t(text {q(t)}\n\t\t(exclude_from_sim no)\n\t\t(at {x} {y} 0)\n\t\t(effects\n\t\t\t(font\n\t\t\t\t(size {size} {size})\n\t\t\t\t(bold yes)\n\t\t\t)\n\t\t\t(justify left bottom)\n\t\t)\n\t\t(uuid "{uid("txt", t)}")\n\t)\n')
-
-def pwrflag(net, x, y, n):
-    lid = "power:PWR_FLAG"
-    if lid not in used_libs: used_libs[lid] = flatten("power", "PWR_FLAG")
-    flat = used_libs[lid]
-    x, y = g(x), g(y)
-    symbol_inst(lid, x, y, 0, 1, f"#FLG{n:02d}", flat, ["1"], ("flg", n), vis={"Value": (0, -3.81)})
-    wire(x, y, x, y + 2.54, ("flg", n))
-    label(net, x, round(y + 2.54, 2), (0, 1), ("flg", n))
-    netlist[(f"#FLG{n:02d}", "1")] = net
-
-# 2 端子部品を縦（ピン1 上）または横（ピン1 左）に置く
-def two(ref, lid, x, y, n1, n2, horiz=False):
-    place(ref, lid, x, y, 90 if horiz else 0, {"1": n1, "2": n2})
-
-W = "Connector_Wire:SolderWire-0.75sqmm_1x02_P4.8mm_D1.25mm_OD2.3mm"
+# ================================================================ 部品の値・フットプリントの上書き（コネクタ）
+WIRE_FP = "Connector_Wire:SolderWire-0.75sqmm_1x02_P4.8mm_D1.25mm_OD2.3mm"
+FP_OVERRIDE.update({"J1": WIRE_FP, "J2": WIRE_FP, "J6": WIRE_FP, "J7": WIRE_FP,
+                    "J3": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+                    "J5": "Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical"})
+VALUE_OVERRIDE.update({"J1": "DC_IN", "J2": "POWER_SW", "J3": "LED", "J5": "VOLUME", "J6": "SPK_L", "J7": "SPK_R"})
+C2 = "Connector_Generic:Conn_01x02"
 
 # ================================================================ 1. 電源入力
-text("1. 電源入力（DC ジャック → ヒューズ → 逆接続保護 → 電源スイッチ → +24V）", 20, 22)
-place("J1", "Connector_Generic:Conn_01x02", 30, 40, 0, {"1": "VIN_RAW", "2": "GND"})
-two("F1", "amp:F_MF-563_T4A", 60, 37, "VIN_RAW", "VIN_F", horiz=True)
-place("D1", "amp:D_SS54", 85, 42, 270, {"1": "VIN_F", "2": "GND"})
-place("J2", "Connector_Generic:Conn_01x02", 110, 40, 0, {"1": "+24V", "2": "VIN_F"})  # スイッチの 2 線は向きなし。+24V を上にして記号を立てる
-two("R30", "amp:R_10k_1206", 140, 42, "+24V", "LED_A")
-place("J3", "Connector_Generic:Conn_01x02", 160, 40, 0, {"1": "LED_A", "2": "GND"})
-text("J1: DC ジャック（パネル）への線  J2: 電源スイッチ（パネル）への線  J3: 電源 LED（パネル、XH）", 20, 62, 1.27)
+TITLE("1. 電源入力", 8, 8)
+y = 14
+j1 = put("J1", C2, 10, y, mirror=True, vis={"Reference": (-0.5, -2.2), "Value": (-0.5, -1.2)})
+TXT("DC ジャック（パネル）へ（1 = ＋ 中心）", 6, y + 5.6)
+f1a, f1b = two("F1", "amp:F_MF-563_T4A", 19, y, "L")
+W(j1["1"], f1a)
+W(j1["2"], (14, y + 1), (14, y + 2)); PWR("GND", (14, y + 2))
+j2 = put("J2", C2, 32, y - 4, 90, vis={"Reference": (4.2, -0.6), "Value": (4.2, 0.6)})
+TXT("電源スイッチ（パネル）へ", 29, y - 6.6)
+W(f1b, (32, y), j2["1"])
+d1 = put("D1", "amp:D_SS54", 26, y + 2.5, 270, vis={"Reference": (1.8, -0.5), "Value": (1.8, 0.5)})
+W((26, y), d1["1"]); W(d1["2"], (26, y + 5)); PWR("GND", (26, y + 5))
+W(d1["2"], (24, y + 4)); FLAG((24, y + 4))
+TXT("逆接続のとき F1 を切る", 29.5, y + 2.9)
+r30a, r30b = two("R30", "amp:R_10k_1206", 49, y, "L")
+W(j2["2"], (33, y), r30a)
+W((39, y), (39, y - 1)); FLAG((39, y - 1))
+W((43, y), (43, y - 1)); PWR("+24V", (43, y - 1))
+j3 = put("J3", C2, 57, y, vis={"Reference": (1.2, 0, "left"), "Value": (1.2, 1.1, "left")})
+W(r30b, j3["1"])
+W(j3["2"], (54, y + 1), (54, y + 2)); PWR("GND", (54, y + 2))
+TXT("電源 LED（パネル）へ（1 = アノード）", 49, y + 5.6)
 
-# ================================================================ 2. 入力・差動受け
-text("2. 4.4mm バランス入力 → 差動受け（NE5532、0.3 倍）→ ボリューム", 20, 76)
-place("J4", "amp:Jack_4.4mm_NBA1-24-001", 30, 112, 0,
-      {"T": "IN_LP", "R1": "IN_LN", "R2": "IN_RP", "R3": "IN_RN", "S": "GND", "B": None, "TC": None},
-      vis={"Reference": (-5.08, -15.24), "Value": (-5.08, -12.7)})
-for i, n in enumerate(["IN_LP", "IN_LN", "IN_RP", "IN_RN"]):
-    two(f"R{1+i}", "amp:R_100k_0603", 65 + i * 12.7, 100, n, "GND")
-    place(f"C{1+i}", "amp:CP_22u_35V_SMD", 65 + i * 12.7, 125, 0, {"1": "AC_" + n[3:], "2": n})
-# 差動受け L（U1A）・R（U1B）
-for ch, u, x0, pins in [("L", 1, 152, ("3", "2", "1")), ("R", 2, 152, ("5", "6", "7"))]:
-    y0 = 100 if ch == "L" else 145
-    two(f"R{10 if ch=='L' else 14}", "amp:R_10k_0.1%_0603", x0 - 25, y0 - 5, f"AC_{ch}P", f"D{ch}_P", horiz=True)
-    two(f"R{11 if ch=='L' else 15}", "amp:R_3k_0.1%_0603", x0 - 25, y0 - 17.78, f"D{ch}_P", "VREF", horiz=True)
-    two(f"R{12 if ch=='L' else 16}", "amp:R_10k_0.1%_0603", x0 - 25, y0 + 5, f"AC_{ch}N", f"D{ch}_N", horiz=True)
-    two(f"R{13 if ch=='L' else 17}", "amp:R_3k_0.1%_0603", x0 + 10, y0 + 15, f"D{ch}_N", f"PRE_{ch}", horiz=True)
-    place("U1", "amp:NE5532DR", x0, y0, 0, {pins[0]: f"D{ch}_P", pins[1]: f"D{ch}_N", pins[2]: f"PRE_{ch}"}, unit=u,
-          vis={"Reference": (2.54, -5.08), "Value": (2.54, 5.08)})
-    place(f"C{5 if ch=='L' else 6}", "amp:CP_22u_35V_SMD", x0 + 30, y0, 90, {"1": f"PRE_{ch}", "2": f"VOL_{ch}_TOP"})
-place("J5", "Connector_Generic:Conn_01x05", 228, 122, 0,
-      {"1": "VOL_L_TOP", "2": "VOL_L_W", "3": "GND", "4": "VOL_R_TOP", "5": "VOL_R_W"})
-text("J5: ボリューム ALPS RK16312A0B85（パネル、XH 5P）1=L上端 2=Lワイパー 3=GND（両連の下端）4=R上端 5=Rワイパー", 20, 172, 1.27)
-
-# ================================================================ 3. オペアンプ電源・中点電圧
-text("3. オペアンプ電源（100Ω 2512＋220µF）と中点電圧 VREF（約 11.5V）", 20, 190)
-two("R20", "amp:R_100R_2512", 40, 210, "+24V", "OPA_VCC", horiz=True)
-place("C10", "amp:CP_220u_35V_THT", 65, 215, 0, {"1": "OPA_VCC", "2": "GND"})
-two("C11", "amp:C_100n_0603", 80, 215, "OPA_VCC", "GND")
-place("U1", "amp:NE5532DR", 100, 215, 0, {"8": "OPA_VCC", "4": "GND"}, unit=3, vis={"Reference": (5.08, -2.54), "Value": (5.08, 2.54)})
-two("R21", "amp:R_10k_0603", 125, 207, "OPA_VCC", ("W", "VREF", 1))
-two("R22", "amp:R_10k_0603", 125, 220.97, ("W", "VREF", 1), "GND")
-place("C12", "amp:CP_22u_35V_SMD", 145, 215, 0, {"1": "VREF", "2": "GND"})
-
-# ================================================================ 4. ポップ音対策・5V
-text("4. ポップ音対策（78L05 ＋ TPS3808 → SDZ、PVCC 約17.8V で切替、遅延 約1.9 秒）", 20, 245)
-place("U3", "amp:78L05_SOT89", 45, 265, 0, {"3": "+24V", "1": "+5V", "2": "GND"}, vis={"Reference": (0, -6.35), "Value": (0, -3.81)})
-two("C20", "amp:C_1u_0603", 25, 268, "+24V", "GND")
-two("C21", "amp:C_1u_0603", 65, 268, "+5V", "GND")
-place("U4", "amp:TPS3808G01DRV", 110, 265, 0, {"1": "+5V", "2": "SENSE", "3": "CT", "4": None, "5": "GND", "6": "SDZ", "7": "GND"},
-      vis={"Reference": (2.54, -15.24), "Value": (2.54, -12.7)})
-two("C22", "amp:C_100n_0603", 85, 285, "+5V", "GND")
-two("R23", "amp:R_430k_0603", 140, 262, "+24V", ("W", "SENSE", 1))
-two("R24", "amp:R_10k_0603", 140, 275.97, ("W", "SENSE", 1), "GND")
-two("C23", "amp:C_330n_25V_0603", 155, 280, "CT", "GND")
-two("R25", "amp:R_10k_0603", 170, 268, "+5V", "SDZ")
+# ================================================================ 2. 入力・差動受け・ボリューム
+TITLE("2. バランス入力 → 差動受け（0.3 倍）→ ボリューム", 8, 23)
+JX, JY = 11, 43
+j4 = put("J4", "amp:Jack_4.4mm_NBA1-24-001", JX, JY, vis={"Reference": (-2, -4.7, "left"), "Value": (-2, 5.6, "left")})
+TXT("4.4mm 5 極", JX - 2, JY + 6.8)
+NC(j4["B"]); NC(j4["TC"])
+W(j4["S"], (17, 44), (17, 45)); PWR("GND", (17, 45))
+J5X, J5Y = 62, 42
+j5 = put("J5", "Connector_Generic:Conn_01x05", J5X, J5Y, vis={"Reference": (1.2, -0.6, "left"), "Value": (1.2, 0.6, "left")})
+TXT("ボリューム（パネル、2 連 10kΩ A）へ", J5X - 3.5, J5Y + 8.2)
+TXT("1 = L 上端　2 = L ワイパー　3 = GND", J5X - 3.5, J5Y + 9.3)
+TXT("4 = R 上端　5 = R ワイパー", J5X - 3.5, J5Y + 10.4)
+W(j5["3"], (59, 42)); PWR("GND", (59, 42), "L")
+ch = [dict(n="L", yT=28, jP="T", jN="R1", xP=19, xN=20, c=(1, 2, 5), r=(1, 2, 10, 11, 12, 13), u=1, op=("3", "2", "1"), jv="1"),
+      dict(n="R", yT=50, jP="R2", jN="R3", xP=21, xN=19, c=(3, 4, 6), r=(3, 4, 14, 15, 16, 17), u=2, op=("5", "6", "7"), jv="4")]
+for c in ch:
+    yT = c["yT"]; yB = yT + 7; yc = yT + 3.5
+    # ジャック → 2 本のレーン
+    W(j4[c["jP"]], (c["xP"], j4[c["jP"]][1]), (c["xP"], yT), (23, yT))
+    W(j4[c["jN"]], (c["xN"], j4[c["jN"]][1]), (c["xN"], yB), (23, yB))
+    for k, yl in enumerate((yT, yB)):
+        ra, rb = two(f"R{c['r'][k]}", "amp:R_100k_0603", 23, yl + 1.5, "T")      # DAC 側を GND に落とす
+        PWR("GND", rb)
+        ca, cb = two(f"C{c['c'][k]}", "amp:CP_22u_35V_SMD", 28, yl, "R")          # 直流カット。＋ はオペアンプ側（12V）
+        W((23, yl), cb)
+        qa, qb = two(f"R{c['r'][2 + 2 * k]}", "amp:R_10k_0.1%_0603", 34, yl, "L")
+        W(ca, qa)
+        W(qb, (40, yl))
+    u = put("U1", "amp:NE5532DR", 44, yc, unit=c["u"], vis={"Reference": (1, -2, "left"), "Value": (1, 2, "left")})
+    W((40, yT), (40, u[c["op"][0]][1]), u[c["op"][0]])
+    W((40, yB), (40, u[c["op"][1]][1]), u[c["op"][1]])
+    # ＋入力 → VREF（中点電圧）
+    va, vb = two(f"R{c['r'][3]}", "amp:R_3k_0.1%_0603", 38, yT - 1.5, "B")
+    W(vb, (40, yT - 3)); LBL("VREF", (40, yT - 3))
+    # 帰還
+    fa, fb = two(f"R{c['r'][5]}", "amp:R_3k_0.1%_0603", 43, yB + 3, "L")
+    W((38, yB), (38, yB + 3), fa)
+    out = u[c["op"][2]]
+    W(fb, (49, yB + 3), (49, yc))
+    oa, ob = two(f"C{c['c'][2]}", "amp:CP_22u_35V_SMD", 53, yc, "L")               # ＋ はオペアンプ側
+    W(out, oa)
+    jv = j5[c["jv"]]
+    W(ob, (56, yc), (56, jv[1]), jv)
+TXT("ゲイン = 3k / 10k = 0.3 倍（−10.5dB）", 36, 41.6)
+# ワイパー → パワーアンプ入力（下の 5. で C30・C32 につなぐ）
+WL = [(58, 41), (58, 37), (66, 37)]
+WR = [(58, 44), (58, 48), (68, 48)]
 
 # ================================================================ 5. パワーアンプ
-text("5. パワーアンプ TPA3128D2（EVM SLOU457 どおり、20dB、BTL、400kHz）", 240, 22)
-UX, UY = 300, 110
-tpa = {"18": "+24V", "19": "+24V", "31": "+24V", "32": "+24V", "17": "+24V",
-       "1": "GND", "12": "GND", "13": "GND", "14": "GND", "15": "GND",
-       "2": "SDZ", "3": "SDZ", "6": "GVDD", "7": "GVDD", "8": "GAIN", "16": "SYNC",
-       "4": "RINP", "5": "RINN", "10": "LINP", "11": "LINN",
-       "24": "BSPL", "23": "OUTPL", "21": "OUTNL", "20": "BSNL",
-       "30": "BSPR", "29": "OUTPR", "27": "OUTNR", "26": "BSNR",
-       "9": "GND", "22": "GND", "25": "GND", "28": "GND", "33": "GND"}
-place("U2", "amp:TPA3128D2DAP", UX, UY, 0, tpa, vis={"Reference": (-7.62, -26.67), "Value": (5.08, -26.67)})
-# 入力
-two("C30", "amp:C_1u_0805", 245, 60, "VOL_L_W", "LINP", horiz=True)
-two("C31", "amp:C_1u_0805", 245, 72, "LINN", "GND", horiz=True)
-two("C32", "amp:C_1u_0805", 245, 84, "VOL_R_W", "RINP", horiz=True)
-two("C33", "amp:C_1u_0805", 245, 96, "RINN", "GND", horiz=True)
-# 設定
-two("R31", "amp:R_5k6_0603", 245, 150, "GAIN", "GND")
-two("C34", "amp:C_1u_0805", 258, 150, "GVDD", "GND")
-two("R32", "amp:R_4k7_0603", 272, 150, "SYNC", ("W", "SYNC_RC"))
-two("C35", "amp:C_47p_0603", 272, 163, ("W", "SYNC_RC"), "GND")
-# 電源
-for i, (lid, n) in enumerate([("amp:CP_220u_35V_THT", "C36"), ("amp:CP_220u_35V_THT", "C37"), ("amp:C_100n_0603", "C38"),
-                              ("amp:C_100n_0603", "C39"), ("amp:C_1n_0603", "C40"), ("amp:C_1n_0603", "C41"),
-                              ("amp:C_10u_1210", "C42"), ("amp:C_1u_0603", "C43")]):
-    place(n, lid, 245 + i * 12.7, 200, 0, {"1": "+24V", "2": "GND"})
-text("C36・C38・C40：PVCC 18/19 ピン側   C37・C39・C41：PVCC 31/32 ピン側   C42・C43：AVCC（17 ピン）", 240, 215, 1.27)
-# ブートストラップ
-for i, (bs, out) in enumerate([("BSPL", "OUTPL"), ("BSNL", "OUTNL"), ("BSPR", "OUTPR"), ("BSNR", "OUTNR")]):
-    two(f"C{44+i}", "amp:C_220n_0603", 245 + i * 12.7, 235, bs, out)
-# 出力（各出力：スナバ → コイル → 0.68µF・0.01µF+3.3Ω）
-OUTS = [("OUTPL", "SPK_LP"), ("OUTNL", "SPK_LN"), ("OUTPR", "SPK_RP"), ("OUTNR", "SPK_RN")]
-for i, (o, spk) in enumerate(OUTS):
-    y0 = 45 + i * 42
-    sfx = o[3:]
-    two(f"C{50+i}", "amp:C_330p_0603", 350, y0, o, ("W", f"SNB_{sfx}"))
-    two(f"R{40+i}", "amp:R_10R_0805", 350, y0 + 12.7, ("W", f"SNB_{sfx}"), "GND")
-    place(f"L{1+i}", "amp:L_10u_SRP1265A", 375, y0, 90, {"1": o, "2": spk})
-    two(f"C{54+i}", "amp:C_680n_1206", 400, y0 + 5, spk, "GND")
-    two(f"C{58+i}", "amp:C_10n_0603", 415, y0 + 5, spk, ("W", f"ZB_{sfx}"))
-    two(f"R{44+i}", "amp:R_3R3_0603", 415, y0 + 17.7, ("W", f"ZB_{sfx}"), "GND")
-place("J6", "Connector_Generic:Conn_01x02", 450, 70, 0, {"1": "SPK_LP", "2": "SPK_LN"})
-place("J7", "Connector_Generic:Conn_01x02", 450, 150, 0, {"1": "SPK_RP", "2": "SPK_RN"})
-text("J6: スピーカー L（+/−）  J7: スピーカー R（+/−）  BTL：− 端子は GND ではない", 340, 215, 1.27)
+TITLE("5. パワーアンプ TPA3128D2（TI 評価基板 SLOU457 と同じ回路）", 62, 8)
+CX, CY = 106, 42
+u2 = put("U2", "amp:TPA3128D2DAP", CX, CY, vis={"Reference": (-5, -22.6, "left"), "Value": (2.7, -22.6, "left")})
+PX, PR = CX - 7, CX + 7
+# --- 電源とパスコン
+RY = 12
+W((61, RY), (CX, RY), (CX, 17))
+W(u2["18"], (CX - 2, 17), (CX + 2, 17), u2["17"])
+for n in ("19", "31", "32"): W(u2[n], (u2[n][0], 17))
+PWR("+24V", (61, RY))
+bank = [("C36", "amp:CP_220u_35V_THT"), ("C38", "amp:C_100n_0603"), ("C40", "amp:C_1n_0603"),
+        ("C37", "amp:CP_220u_35V_THT"), ("C39", "amp:C_100n_0603"), ("C41", "amp:C_1n_0603"),
+        ("C42", "amp:C_10u_1210"), ("C43", "amp:C_1u_0603")]
+for (ref, lid), bx in zip(bank, (63, 69, 74, 79, 85, 90, 95, 100)):
+    a, b = two(ref, lid, bx, RY + 1.5, "T")
+    PWR("GND", b)
+TXT("C36・C38・C40 は 18・19 番ピン、C37・C39・C41 は 31・32 番ピン、", 62, 19.2)
+TXT("C42・C43 は 17 番ピン（AVCC）のすぐ近くに置く", 62, 20.3)
+W(u2["9"], (CX - 2, 67), (CX + 2, 67), u2["33"])
+for n in ("22", "25", "28"): W(u2[n], (u2[n][0], 67))
+PWR("GND", (CX, 67))
+# --- 制御
+W(u2["2"], (PX - 2, 24)); W(u2["3"], (PX - 2, 25), (PX - 2, 24), (PX - 5, 24)); LBL("SDZ", (PX - 5, 24), "L")
+TXT("4. の遅延回路から", PX - 12, 22.9)
+# --- 入力（ボリュームのワイパーから）
+c30a, c30b = two("C30", "amp:C_1u_0805", PX - 6, 28, "L"); W(c30b, u2["10"])
+W(j5["2"], *WL, (66, 28), c30a)
+c32a, c32b = two("C32", "amp:C_1u_0805", PX - 6, 36, "L"); W(c32b, u2["4"])
+W(j5["5"], *WR, (68, 36), c32a)
+for ref, pn, yy in (("C31", "11", 32), ("C33", "5", 40)):
+    a, b = two(ref, "amp:C_1u_0805", PX - 6, yy, "R"); W(a, u2[pn])
+    W(b, (PX - 9, yy), (PX - 9, yy + 1)); PWR("GND", (PX - 9, yy + 1))
+TXT("ボリュームの GND の近くで GND につなぐ", PX - 22, 33.4)
+# --- ゲイン・GVDD・SYNC
+a, b = two("R31", "amp:R_5k6_0603", PX - 5, 44, "R"); W(a, u2["8"])
+W(b, (PX - 8, 44), (PX - 8, 45)); PWR("GND", (PX - 8, 45))
+TXT("20dB・マスター", PX - 14.5, 43.6)
+a, b = two("C34", "amp:C_1u_0805", PX - 5, 48, "R")
+W(a, u2["6"]); W(u2["7"], (PX - 2, 49), (PX - 2, 48))
+W(b, (PX - 8, 48), (PX - 8, 49)); PWR("GND", (PX - 8, 49))
+TXT("出力制限なし", PX - 14.5, 47.6)
+a, b = two("R32", "amp:R_4k7_0603", PX - 5, 53, "R"); W(a, u2["16"])
+ca, cb = two("C35", "amp:C_47p_0603", PX - 8, 54.5, "T", vis={"Reference": (-2.6, -0.5), "Value": (-2.6, 0.5)})
+W(b, ca); PWR("GND", cb)
+# --- GND に落とす設定ピン
+for n in ("12", "1", "15", "14"): W(u2[n], (PX - 2, u2[n][1]))
+W(u2["13"], (PX - 2, 61), (PX - 2, 57)); W((PX - 2, 61), (PX - 2, 62)); PWR("GND", (PX - 2, 62))
+TXT("ミュートなし・BD 変調・", PX - 13.5, 58.7)
+TXT("400kHz（AM2〜0 = 000）", PX - 13.5, 59.8)
+# --- 出力 4 系統：ブートストラップ → スナバ → LC フィルタ → ゾーベル → スピーカー
+outs = [("24", "23", "PL"), ("20", "21", "NL"), ("30", "29", "PR"), ("26", "27", "NR")]
+spk = {}
+for k, (bs, op, sfx) in enumerate(outs):
+    o = u2[op][1]
+    a, b = two(f"C{44 + k}", "amp:C_220n_0603", PR + 3, o - 1.5, "T"); W(u2[bs], a)
+    a, b = two(f"C{50 + k}", "amp:C_330p_0603", PR + 8, o + 1.5, "T")
+    a, b = two(f"R{40 + k}", "amp:R_10R_0805", PR + 8, o + 4.5, "T"); PWR("GND", b)
+    la, lb = two(f"L{1 + k}", "amp:L_10u_SRP1265A", PR + 15, o, "L", vis={"Reference": (0, -1.3), "Value": (0, 1.1)})
+    W(u2[op], la)
+    a, b = two(f"C{54 + k}", "amp:C_680n_1206", PR + 20, o + 1.5, "T"); PWR("GND", b)
+    a, b = two(f"C{58 + k}", "amp:C_10n_0603", PR + 25, o + 1.5, "T")
+    a, b = two(f"R{44 + k}", "amp:R_3R3_0603", PR + 25, o + 4.5, "T"); PWR("GND", b)
+    spk[sfx] = (lb, o)
+TXT("ブートストラップ", PR + 1.2, 22.6); TXT("スナバ", PR + 7, 26.8); TXT("LC フィルタ（遮断 約 61kHz）", PR + 13, 25.6); TXT("ゾーベル", PR + 24, 26.8)
+for ref, val, sy, (p, n) in (("J6", "L", 33, ("PL", "NL")), ("J7", "R", 53, ("PR", "NR"))):
+    j = put(ref, C2, PR + 34, sy, vis={"Reference": (1.2, 0, "left"), "Value": (1.2, 1.1, "left")})
+    W(spk[p][0], (PR + 31, spk[p][1]), (PR + 31, sy), j["1"])
+    W(spk[n][0], (PR + 29, spk[n][1]), (PR + 29, sy + 1), j["2"])
+    TXT(f"スピーカー {val}（1 = ＋、2 = −）", PR + 32.5, sy + 3.4)
+TXT("BTL 出力：スピーカーの − は GND ではない", PR + 31, 63.5)
 
-# PWR_FLAG（コネクタや抵抗から来る電源をERC に教える）
-pwrflag("GND", 200, 255, 1)
-pwrflag("+24V", 215, 255, 2)
-pwrflag("OPA_VCC", 230, 255, 3)
+# ================================================================ 3. オペアンプ電源と中点電圧
+TITLE("3. オペアンプ電源（100Ω＋220µF）と中点電圧 VREF", 8, 67)
+y = 71
+a, b = two("R20", "amp:R_100R_2512", 14, y, "L")
+W((10, y), a); PWR("+24V", (10, y))
+W(b, (39, y))
+W((17, y), (17, y - 1)); FLAG((17, y - 1))
+a, b = two("C10", "amp:CP_220u_35V_THT", 21, y + 1.5, "T"); PWR("GND", b)
+a, b = two("C11", "amp:C_100n_0603", 27, y + 1.5, "T"); PWR("GND", b)
+u1c = put("U1", "amp:NE5532DR", 33, y + 4, unit=3, vis={"Reference": (0.6, -0.5, "left"), "Value": (0.6, 0.6, "left")})
+W(u1c["8"], (u1c["8"][0], y)); PWR("GND", u1c["4"])
+a, b = two("R21", "amp:R_10k_0603", 39, y + 1.5, "T")
+a2, b2 = two("R22", "amp:R_10k_0603", 39, y + 4.5, "T"); PWR("GND", b2)
+ca, cb = two("C12", "amp:CP_22u_35V_SMD", 44, y + 4.5, "T"); PWR("GND", cb)
+W(b, ca, (50, y + 3)); LBL("VREF", (50, y + 3))
+TXT("約 11.5V（オペアンプ電源の半分）", 46, y + 1.5)
+TXT("遮断 約 7Hz。D 級のスイッチングノイズを除く", 19, y - 0.7)
 
-# ------------------------------------------------------------ フットプリントの上書き（コネクタ）
-FP_OVERRIDE = {"J1": W, "J2": W, "J6": W, "J7": W,
-               "J3": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
-               "J5": "Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical"}
-VALUE_OVERRIDE = {"J1": "DC_IN", "J2": "POWER_SW", "J3": "LED", "J5": "VOLUME", "J6": "SPK_L", "J7": "SPK_R"}
+# ================================================================ 4. ポップ音対策
+TITLE("4. ポップ音対策：電源が約 17.8V を超えて約 1.9 秒後にアンプを起動", 8, 83)
+y = 89
+W((10, y), (17, y)); PWR("+24V", (10, y))
+a, b = two("C20", "amp:C_1u_0603", 13, y + 1.5, "T"); PWR("GND", b)
+u3 = put("U3", "amp:78L05_SOT89", 20, y, vis={"Reference": (0, -2.6), "Value": (0, -1.6)})
+assert u3["3"] == (17, y), u3
+PWR("GND", u3["2"])
+W(u3["1"], (30, y), (30, y - 1)); PWR("+5V", (30, y - 1))
+a, b = two("C21", "amp:C_1u_0603", 26, y + 1.5, "T"); PWR("GND", b)
+# 電圧監視 IC
+UX, UY = 54.5, 95
+u4 = put("U4", "amp:TPS3808G01DRV", UX, UY, vis={"Reference": (-2.5, -4.6, "left"), "Value": (1.6, 4.6, "left")})
+vy = u4["1"][1]
+W(u4["1"], (48, vy), (48, vy - 5.5)); PWR("+5V", (48, vy - 5.5))
+a, b = two("C22", "amp:C_100n_0603", 52.5, vy - 4.5, "L")
+W((48, vy - 4.5), a); W(b, (58.5, vy - 4.5), (58.5, vy - 3.5)); PWR("GND", (58.5, vy - 3.5))
+a, b = two("R23", "amp:R_430k_0603", 42, vy - 0.5, "T"); PWR("+24V", a)
+a2, b2 = two("R24", "amp:R_10k_0603", 42, vy + 2.5, "T"); PWR("GND", b2)
+W(b, u4["2"])
+TXT("しきい値 0.405V × (430k+10k)/10k = 17.8V", 28, vy + 8.4)
+ca, cb = two("C23", "amp:C_330n_25V_0603", 46, vy + 3.5, "T", vis={"Reference": (1.1, 0.3, "left"), "Value": (1.1, 1.3, "left")}); PWR("GND", cb)
+W(u4["3"], ca)
+NC(u4["4"])
+W(u4["5"], (u4["5"][0], vy + 9), (u4["7"][0], vy + 9), u4["7"]); PWR("GND", (UX, vy + 9))
+a, b = two("R25", "amp:R_10k_0603", 62, vy - 1.5, "T"); PWR("+5V", a)
+W(u4["6"], (66, vy)); LBL("SDZ", (66, vy))
+TXT("5. の SDZ・FAULTZ へ", 63, vy + 1.4)
+TXT("遅延 330nF で約 1.9 秒", 28, vy + 9.6)
 
-connect_direct()
-body = "".join(items)
-for ref, fp in FP_OVERRIDE.items():
-    # 該当シンボルの Footprint と Value を差し替える
-    pat = re.compile(r'(\t\(symbol\n\t\t\(lib_id "Connector_Generic:[^"]+"\)\n(?:(?!\n\t\)\n).)*?\(property "Reference" "%s"\n(?:(?!\n\t\)\n).)*?\(property "Value" ")([^"]*)("(?:(?!\n\t\)\n).)*?\(property "Footprint" ")([^"]*)(")' % ref, re.S)
-    body, k = pat.subn(lambda m: m.group(1) + VALUE_OVERRIDE[ref] + m.group(3) + fp + m.group(5), body)
-    assert k == 1, ref
+# ------------------------------------------------------------ 接続点（ジャンクション）を自動で打つ
+def on_seg(p, a, b):
+    if a[0] == b[0] == p[0]: return min(a[1], b[1]) < p[1] < max(a[1], b[1])
+    if a[1] == b[1] == p[1]: return min(a[0], b[0]) < p[0] < max(a[0], b[0])
+    return False
+ends = {}
+for a, b in wires:
+    for p in (a, b): ends[p] = ends.get(p, 0) + 1
+for p in pin_pts: ends[p] = ends.get(p, 0) + 1
+nj = 0
+for p, n in sorted(ends.items()):
+    if n >= 3 or any(on_seg(p, a, b) for a, b in wires):
+        nj += 1
+        items.append(f'\t(junction\n\t\t(at {p[0]} {p[1]})\n\t\t(diameter 0)\n\t\t(color 0 0 0 0)\n\t\t(uuid "{uid("j", p)}")\n\t)\n')
 
 libsyms = "\t(lib_symbols\n" + "".join(used_libs[k] for k in sorted(used_libs)) + "\t)\n"
-sch = (f'(kicad_sch\n\t(version 20250610)\n\t(generator "amp_gen_sch")\n\t(generator_version "10.0")\n\t(uuid "{ROOT}")\n\t(paper "A2")\n'
-       f'\t(title_block\n\t\t(title "NS-B210 用 D級アンプ（TPA3128D2）")\n\t\t(date "2026-12-15")\n\t\t(rev "0.1")\n'
+sch = (f'(kicad_sch\n\t(version 20250610)\n\t(generator "amp_gen_sch")\n\t(generator_version "10.0")\n\t(uuid "{ROOT}")\n\t(paper "A3")\n'
+       f'\t(title_block\n\t\t(title "NS-B210 用 D級アンプ（TPA3128D2）")\n\t\t(date "2026-12-15")\n\t\t(rev "0.2")\n'
        f'\t\t(comment 1 "回路: docs/circuit.md / 部品: docs/bom.md / gen_sch.py で生成")\n\t)\n'
-       + libsyms + body +
+       + libsyms + "".join(items) +
        f'\t(sheet_instances\n\t\t(path "/"\n\t\t\t(page "1")\n\t\t)\n\t)\n\t(embedded_fonts no)\n)\n')
 io.open(os.path.join(HERE, "amp.kicad_sch"), "w", encoding="utf-8", newline="\n").write(sch)
-# 意図した接続（検証用）。AMP_SCRATCH があればそこへ書く
-json.dump({f"{r}:{p}": n for (r, p), n in netlist.items()}, open(os.path.join(os.environ.get("AMP_SCRATCH", HERE), "intended_nets.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-print("symbols", len(placed_refs), "lib", len(used_libs))
+print("symbols", len(placed_refs), "wires", len(wires), "junctions", nj, "labels", cnt["lbl"])
