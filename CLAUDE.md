@@ -43,4 +43,4 @@ PC → TRN BlackPearl（USB DAC）の 4.4mm バランス出力 → 自作アン�
 - メーカー推奨回路・推奨レイアウトに従い、独自の工夫は最小限にする
 - 変更は小さな単位でコミットする
 - `.kicad_sch` / `.kicad_pcb` は書き換えない（作図はユーザーが GUI で行う）
-- JLCPCB の在庫・LCSC 番号は推測で断定しない。候補として示し、ユーザーに jlcpcb.com で確認してもらう
+- JLCPCB の在庫・LCSC 番号は推測で断定しない。**Claude が JLCPCB 公式の部品検索 API で確認する**（手順は `docs/claude-tooling.md`）。ユーザーに確認作業を回さない

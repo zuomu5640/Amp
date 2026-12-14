@@ -2,9 +2,8 @@
 
 2026-12-14 作成（案）。回路は `docs/circuit.md`、元になった EVM は TI SLOU457（Table 6、Figure 4）。
 
-> **LCSC 番号（C番号）と在庫は候補です。** 非公式ミラー（jlcsearch.tscircuit.com）で 2026-12-14 に調べた値です。
-> 回路図に入れる前に、**jlcpcb.com で在庫と Basic/Extended の区分を確認**してください（`docs/claude-tooling.md` の手順 2）。
-> 「要確認」と書いた行は、ミラーで在庫数が取れなかったものです。
+> **LCSC 番号・在庫・区分は、2026-12-15 に JLCPCB 公式の部品検索 API で確認済み**（全 31 品目。結果は 4 章）。
+> 型番・パッケージ・Basic/Extended の区分は、すべてこの表のとおりだった。在庫は日々変わるので、発注日（12/18）にもう一度確認する。
 
 ## 1. JLCPCB に実装してもらう部品（表面実装）
 
@@ -19,7 +18,7 @@
 | 〃（代替） | | | SMDRI127-100MT（5.4A / 21mΩ） | C9904 | E | |
 | 出力フィルタ | 4 | 0.68µF 50V X7R 1206 | CC1206KKX7R9BB684（Yageo） | C145012 | E | C1,C13,C20,C25 |
 | 出力 RC（C） | 4 | 0.01µF 50V X7R 0603 | 0603B103K500NT | C57112 | B | C2,C14,C21,C26 |
-| 出力 RC（R） | 4 | 3.3Ω 1% 0603 | 0603WAF330KT5E（UniRoyal） | C22979 **要確認** | ? | R1–R3,R12 |
+| 出力 RC（R） | 4 | 3.3Ω 1% 0603 | 0603WAF330KT5E（UniRoyal） | C22979 | E | R1–R3,R12 |
 | スナバ（C） | 4 | 330pF 50V C0G 0603 | CL10C331JB8NNNC（Samsung） | C1664 | B | C28–C31 |
 | スナバ（R） | 4 | 10Ω 1% 0805 | RC0805FR-0710RL（Yageo） | C96347 | E | R14–R17 |
 | ブートストラップ | 4 | 0.22µF 50V X7R 0603（25V 以上） | CL10B224KB8NNNC（Samsung） | C64705 | E | C15–C18 |
@@ -64,7 +63,7 @@
 | TPS3808 VDD | 1 | 0.1µF 50V 0603 | CC0603KRX7R9BB104 | C14663 | B |
 | SENSE 分圧（上） | 1 | 430kΩ 1% 0603 | RS-03K4303FT | C321905 | E |
 | SENSE 分圧（下） | 1 | 10kΩ 1% 0603 | 0603WAF1002T5E | C25804 | B |
-| 遅延 CT | 1 | 330nF 25V X7R 0603 | 0603B334K250NT | C1615 | E |
+| 遅延 CT | 1 | 330nF 25V X7R 0603 | 0603B334K250NT | C1615 | E（Preferred） |
 | 逆接続保護 | 1 | ショットキー 40V 5A、SMA | SS54 | C22452 | B |
 | LED の抵抗 | 1 | 10kΩ 1% 1206（24V で約 58mW） | 1206W4F1002T5E（UniRoyal） | C17902 | B |
 
@@ -76,7 +75,7 @@
 | C91185（1µF 0805） | 5 | | C15849（1µF 0603） | 3 |
 | C336199（22µF 電解） | 7 | | その他 | 各行の数 |
 
-- Extended の品種は 15 種類（3.3Ω が Extended なら 16 種類）。JLCPCB は Extended 1 品種ごとに取り付け料（1 回の発注で数ドル）がかかる。金額は発注画面で確認する。
+- Extended の品種は 16 種類（うち C1615 は Preferred Extended）。JLCPCB は Extended 1 品種ごとに取り付け料（1 回の発注で数ドル）がかかる。Preferred Extended は取り付け料がかからない扱いのことが多い。金額は発注画面で確認する。
 
 ## 2. 手はんだ部品・パネル部品・外装
 
@@ -149,6 +148,46 @@
 
 ## 3. 発注前に確認すること
 
-1. 上の LCSC 番号を jlcpcb.com で 1 つずつ検索し、在庫・区分・パッケージが合っているか確認する（特に「要確認」の 3.3Ω）。
-2. 在庫切れや差し替えがあれば、この表を更新してから回路図に入れる。
-3. TPA3128D2 は在庫が数千個しかない。発注日（12/18）に在庫を再確認する。在庫がなければ、予備の TPA3118D2DAPR（C46497）に差し替える（MODSEL は GND のままでよい）。
+1. 発注日（12/18）に、下の 4 章の在庫をもう一度 API で確認する（Claude が行う）。特に在庫が数千個しかない TPA3128D2（C473362）、TPS3808（C477447）、SRP1265A（C840531）。
+2. TPA3128D2 の在庫がなければ、予備の TPA3118D2DAPR（C46497）に差し替える（MODSEL は GND のままでよい）。
+3. 在庫切れや差し替えがあれば、この表を更新してから回路図に入れる。
+
+## 4. JLCPCB 在庫の確認結果（2026-12-15）
+
+JLCPCB 公式の部品検索 API（`jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList`）で、LCSC 番号ごとに調べた値。単価は 1〜999 個のときの米ドル。
+
+| LCSC | 型番 | メーカー | パッケージ | 区分 | 在庫 | 単価 |
+|---|---|---|---|---|---|---|
+| C473362 | TPA3128D2DAPR | Texas Instruments | HTSSOP-32-EP-6.1mm | Extended | 2,839 | $1.2107 |
+| C840531 | SRP1265A-100M | BOURNS | SMD,13.5x12.5mm | Extended | 1,384 | $1.2058 |
+| C9904 | SMDRI127-100MT | SXN(Shun Xiang Nuo Elec) | SMD,12.3x12.3mm | Extended | 12,343 | $0.2272 |
+| C145012 | CC1206KKX7R9BB684 | YAGEO | 1206 | Extended | 15,316 | $0.0556 |
+| C57112 | 0603B103K500NT | FH (Guangdong Fenghua Advanced Tech) | 0603 | Basic | 4,182,776 | $0.0041 |
+| C22979 | 0603WAF330KT5E | UNI-ROYAL(Uniroyal Elec) | 0603 | Extended | 118,150 | $0.0026 |
+| C1664 | CL10C331JB8NNNC | Samsung Electro-Mechanics | 0603 | Basic | 795,864 | $0.0131 |
+| C96347 | RC0805FR-0710RL | YAGEO | 0805 | Extended | 1,153,643 | $0.0116 |
+| C64705 | CL10B224KB8NNNC | Samsung Electro-Mechanics | 0603 | Extended | 483,991 | $0.0088 |
+| C14663 | CC0603KRX7R9BB104 | YAGEO | 0603 | Basic | 35,656,974 | $0.0051 |
+| C163508 | CL10C102JB8NNNC | Samsung Electro-Mechanics | 0603 | Extended | 314,864 | $0.0071 |
+| C2918502 | CS3225X7R106K500NRL | Samwha Capacitor | 1210 | Extended | 83,701 | $0.1451 |
+| C15849 | CL10A105KB8NNNC | Samsung Electro-Mechanics | 0603 | Basic | 14,713,682 | $0.0087 |
+| C91185 | CC0805KKX7R9BB105 | YAGEO | 0805 | Extended | 320,171 | $0.0329 |
+| C23189 | 0603WAF5601T5E | UNI-ROYAL(Uniroyal Elec) | 0603 | Basic | 658,325 | $0.002 |
+| C23162 | 0603WAF4701T5E | UNI-ROYAL(Uniroyal Elec) | 0603 | Basic | 18,096,582 | $0.0016 |
+| C1671 | CL10C470JB8NNNC | Samsung Electro-Mechanics | 0603 | Basic | 948,935 | $0.0057 |
+| C25804 | 0603WAF1002T5E | UNI-ROYAL(Uniroyal Elec) | 0603 | Basic | 44,359,525 | $0.0017 |
+| C7426 | NE5532DR | Texas Instruments | SOIC-8 | Basic | 169,730 | $0.1038 |
+| C95204 | RT0603BRD0710KL | YAGEO | 0603 | Extended | 1,823,764 | $0.0236 |
+| C860379 | RT0603BRB073KL | YAGEO | 0603 | Extended | 10,119 | $0.1731 |
+| C336199 | EEEFK1V220R | PANASONIC | SMD,D5xL5.8mm | Extended | 13,278 | $0.1788 |
+| C25803 | 0603WAF1003T5E | UNI-ROYAL(Uniroyal Elec) | 0603 | Basic | 18,004,771 | $0.002 |
+| C23182 | 0603WAF470JT5E | UNI-ROYAL(Uniroyal Elec) | 0603 | Basic | 775,030 | $0.0015 |
+| C477447 | TPS3808G01DRVR | Texas Instruments | WSON-6-EP(2x2) | Extended | 2,755 | $0.9804 |
+| C71136 | 78L05G-AB3-R | UTC(Unisonic Tech) | SOT-89-3 | Basic | 297,815 | $0.0773 |
+| C321905 | RS-03K4303FT | FH (Guangdong Fenghua Advanced Tech) | 0603 | Extended | 30,837 | $0.0017 |
+| C1615 | 0603B334K250NT | FH (Guangdong Fenghua Advanced Tech) | 0603 | Preferred Extended | 123,608 | $0.0155 |
+| C22452 | SS54 | MDD(Microdiode Semiconductor) | SMA(DO-214AC) | Basic | 1,113,253 | $0.0435 |
+| C17902 | 1206W4F1002T5E | UNI-ROYAL(Uniroyal Elec) | 1206 | Basic | 1,810,713 | $0.0055 |
+| C46497 | TPA3118D2DAPR | Texas Instruments | HTSSOP-32-EP-6.1mm | Extended | 25,422 | $1.2173 |
+
+- C9904（出力コイルの代替）と C46497（TPA3118D2、予備）は、使うときのための参考。

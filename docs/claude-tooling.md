@@ -30,13 +30,16 @@
 ## 使わない道具とその理由
 
 - **回路図・基板を書き換える KiCad MCP**（mixelpixx/KiCAD-MCP-Server など）：ユーザーの GUI 編集とぶつかる。IPC API 系は GUI がないと動かない。
-- **JLCPCB / LCSC 部品検索の MCP、easyeda2kicad、JLC2KiCad_lib**：このクラウド環境では jlcpcb.com・lcsc.com・easyeda.com などへの接続が拒否される。また、オフライン DB（jlcparts）の在庫情報は古いことが多い。
+- **JLCPCB / LCSC 部品検索の MCP、easyeda2kicad、JLC2KiCad_lib**：クラウド環境では jlcpcb.com・lcsc.com・easyeda.com などへの接続が拒否される（ローカル環境では、上の公式 API を直接使う）。また、オフライン DB（jlcparts）の在庫情報は古いことが多い。
 - **全自動の設計スキル**：「メーカー推奨回路に従い、独自の工夫は最小限」という方針に合わない。
 
 ## 部品選定と BOM/CPL の流れ
 
-1. Claude がデータシートをもとに、候補の型番と LCSC 番号（C番号）を挙げる。在庫の有無は断定しない。
-2. ユーザーが jlcpcb.com で在庫と Basic/Extended の区分を確認し、回路図の `LCSC` フィールドに入れる。
+1. Claude がデータシートをもとに、候補の型番と LCSC 番号（C番号）を挙げる。
+2. Claude が JLCPCB 公式の部品検索 API で、在庫・Basic/Extended の区分・型番・パッケージを確認する（ローカル環境では接続できる。2026-12-15 確認）。結果は `docs/bom.md` に日付つきで書く。ユーザーに確認作業を回さない。
+   - `POST https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList`、本文 `{"keyword":"C22979","currentPage":1,"pageSize":5}`
+   - 返り値の `componentLibraryType`（`base`=Basic、`expand`=Extended）、`preferredComponentFlag`、`stockCount`、`componentModelEn`、`componentSpecificationEn` を見る
+   - 確定した LCSC 番号は、回路図の `LCSC` フィールドに入れる
 3. ユーザーが Bouni/kicad-jlcpcb-tools（GUI プラグイン）で BOM/CPL を出力する。
 4. Claude が出力された CSV を検査する。確認項目は、LCSC 番号の抜け、裏面の部品、回転角、回路図と基板の部品の対応。kicad-cli で独立に作った BOM/CPL とも突き合わせる。
 5. 最後に、ユーザーが JLCPCB の発注画面で部品配置のプレビューを目で確認する。この確認はどのツールを使っても省けない。
