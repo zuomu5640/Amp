@@ -9016,7 +9016,7 @@
 	)
 	(text "ボリューム（パネル、2 連 10kΩ A）へ"
 		(exclude_from_sim no)
-		(at 148.59 127.51 0)
+		(at 148.59 119.89 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9027,7 +9027,7 @@
 	)
 	(text "1 = L 上端　2 = L ワイパー　3 = GND"
 		(exclude_from_sim no)
-		(at 148.59 130.3 0)
+		(at 148.59 122.68 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9038,7 +9038,7 @@
 	)
 	(text "4 = R 上端　5 = R ワイパー"
 		(exclude_from_sim no)
-		(at 148.59 133.1 0)
+		(at 148.59 125.48 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9046,6 +9046,17 @@
 			(justify left bottom)
 		)
 		(uuid "b42e6475-ba3a-5e02-b3b9-97a64348b929")
+	)
+	(text "ワイパー（VOL_L・VOL_R）は 5. の入力へ"
+		(exclude_from_sim no)
+		(at 148.59 128.27 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c6b56fe2-7cac-506b-8a22-6408afc9d1e4")
 	)
 	(wire
 		(pts
@@ -11809,7 +11820,47 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c6b56fe2-7cac-506b-8a22-6408afc9d1e4")
+		(uuid "fdfa2a3a-451f-551d-8cc3-0ad434c0b97d")
+	)
+	(wire
+		(pts
+			(xy 152.4 104.14) (xy 148.59 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1c0e3235-615b-5cd7-bce6-a8c235c82f07")
+	)
+	(label "VOL_L"
+		(at 148.59 104.14 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "fe7da4b5-b6f2-5e4e-af92-3ef45871e4c7")
+	)
+	(wire
+		(pts
+			(xy 152.4 111.76) (xy 148.59 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5860304a-f778-5503-93f3-6eb31d8e7851")
+	)
+	(label "VOL_R"
+		(at 148.59 111.76 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "17dd1354-313f-5ecf-8349-247e835ce3dd")
 	)
 	(text "5. パワーアンプ TPA3128D2（TI 評価基板 SLOU457 と同じ回路）"
 		(exclude_from_sim no)
@@ -11821,7 +11872,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fdfa2a3a-451f-551d-8cc3-0ad434c0b97d")
+		(uuid "891dc905-4953-51f2-8dd8-8d37184f7048")
 	)
 	(symbol
 		(lib_id "amp:TPA3128D2DAP")
@@ -12020,7 +12071,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1c0e3235-615b-5cd7-bce6-a8c235c82f07")
+		(uuid "ef2b69c2-1bee-56cc-ad6a-c1e743e265ca")
 	)
 	(wire
 		(pts
@@ -12030,7 +12081,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5860304a-f778-5503-93f3-6eb31d8e7851")
+		(uuid "9f6b22cd-ce73-5183-904e-1af601213bee")
 	)
 	(wire
 		(pts
@@ -12040,7 +12091,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ef2b69c2-1bee-56cc-ad6a-c1e743e265ca")
+		(uuid "2353b1a9-d550-5ef9-a817-9d255c4f6b97")
 	)
 	(wire
 		(pts
@@ -12050,7 +12101,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9f6b22cd-ce73-5183-904e-1af601213bee")
+		(uuid "c4186af2-9b02-5312-a10a-8ad03a5d438a")
 	)
 	(wire
 		(pts
@@ -12060,7 +12111,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2353b1a9-d550-5ef9-a817-9d255c4f6b97")
+		(uuid "f7a584c0-8a28-5da7-a039-8378da8c535a")
 	)
 	(wire
 		(pts
@@ -12070,7 +12121,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c4186af2-9b02-5312-a10a-8ad03a5d438a")
+		(uuid "913b3338-eab3-5731-acdc-45a1da74180f")
 	)
 	(wire
 		(pts
@@ -12080,7 +12131,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f7a584c0-8a28-5da7-a039-8378da8c535a")
+		(uuid "274d2b98-35fc-5ed7-8223-94462574b8e5")
 	)
 	(wire
 		(pts
@@ -12090,7 +12141,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "913b3338-eab3-5731-acdc-45a1da74180f")
+		(uuid "0ef56572-28bc-5c33-a4e5-f57bf84d18ea")
 	)
 	(symbol
 		(lib_id "power:+24V")
@@ -13454,7 +13505,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "891dc905-4953-51f2-8dd8-8d37184f7048")
+		(uuid "987b5974-2911-5474-a9cd-64ee3d6a618c")
 	)
 	(text "C42・C43 は 17 番ピン（AVCC）のすぐ近くに置く"
 		(exclude_from_sim no)
@@ -13465,7 +13516,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "987b5974-2911-5474-a9cd-64ee3d6a618c")
+		(uuid "66c889ce-0187-598a-8a3d-dd6125fc77cf")
 	)
 	(wire
 		(pts
@@ -13475,7 +13526,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "274d2b98-35fc-5ed7-8223-94462574b8e5")
+		(uuid "625bd4da-d497-50a8-b523-23b79ead0d5e")
 	)
 	(wire
 		(pts
@@ -13485,7 +13536,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0ef56572-28bc-5c33-a4e5-f57bf84d18ea")
+		(uuid "abf768b1-2e24-59e7-8041-04a348723d70")
 	)
 	(wire
 		(pts
@@ -13495,7 +13546,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "625bd4da-d497-50a8-b523-23b79ead0d5e")
+		(uuid "f8ab6919-71d9-52d8-ac70-5b0533fab9ca")
 	)
 	(wire
 		(pts
@@ -13505,7 +13556,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "abf768b1-2e24-59e7-8041-04a348723d70")
+		(uuid "39d78571-6da2-5bd0-8c55-151a6744ec39")
 	)
 	(wire
 		(pts
@@ -13515,7 +13566,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f8ab6919-71d9-52d8-ac70-5b0533fab9ca")
+		(uuid "f02fd10e-cb57-59ca-a331-7361e50ec01c")
 	)
 	(wire
 		(pts
@@ -13525,7 +13576,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "39d78571-6da2-5bd0-8c55-151a6744ec39")
+		(uuid "9e9b85a5-c9e3-583e-b8d6-816a01cfd959")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -13600,7 +13651,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f02fd10e-cb57-59ca-a331-7361e50ec01c")
+		(uuid "0eb7a954-49da-5e83-a56f-84df810bcd65")
 	)
 	(wire
 		(pts
@@ -13610,7 +13661,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9e9b85a5-c9e3-583e-b8d6-816a01cfd959")
+		(uuid "391e7f34-5b23-50de-831c-fe7ffb2a32ee")
 	)
 	(wire
 		(pts
@@ -13620,7 +13671,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0eb7a954-49da-5e83-a56f-84df810bcd65")
+		(uuid "fb28059d-a618-5508-b1f4-072c07a5a1fd")
 	)
 	(wire
 		(pts
@@ -13630,7 +13681,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "391e7f34-5b23-50de-831c-fe7ffb2a32ee")
+		(uuid "3824748b-0959-5ffd-8b18-eef349667c97")
 	)
 	(label "SDZ"
 		(at 238.76 60.96 180)
@@ -13640,7 +13691,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "fe7da4b5-b6f2-5e4e-af92-3ef45871e4c7")
+		(uuid "5cad2623-b67a-533e-9c37-6df13bdfc105")
 	)
 	(text "4. の遅延回路から"
 		(exclude_from_sim no)
@@ -13651,7 +13702,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "66c889ce-0187-598a-8a3d-dd6125fc77cf")
+		(uuid "5ba4968f-b4b7-5d70-ac3b-235ffdd32743")
 	)
 	(symbol
 		(lib_id "amp:C_1u_0805")
@@ -13755,31 +13806,11 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fb28059d-a618-5508-b1f4-072c07a5a1fd")
-	)
-	(wire
-		(pts
-			(xy 152.4 104.14) (xy 147.32 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3824748b-0959-5ffd-8b18-eef349667c97")
-	)
-	(wire
-		(pts
-			(xy 147.32 104.14) (xy 147.32 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
 		(uuid "34143f78-3c59-53c1-ac71-bd95e05b5248")
 	)
 	(wire
 		(pts
-			(xy 147.32 93.98) (xy 167.64 93.98)
+			(xy 232.41 71.12) (xy 226.06 71.12)
 		)
 		(stroke
 			(width 0)
@@ -13787,25 +13818,15 @@
 		)
 		(uuid "c8721a08-d18c-5d8d-8237-477325d117c0")
 	)
-	(wire
-		(pts
-			(xy 167.64 93.98) (xy 167.64 71.12)
+	(label "VOL_L"
+		(at 226.06 71.12 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
 		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b2ea8c0c-c33d-5ae1-90da-e18a74bcfdc8")
-	)
-	(wire
-		(pts
-			(xy 167.64 71.12) (xy 232.41 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4d75af33-bc91-5567-ab21-670ec6cac6d4")
+		(uuid "e56ef2dc-ec09-5eb5-a129-cb9e49d473cd")
 	)
 	(symbol
 		(lib_id "amp:C_1u_0805")
@@ -13909,57 +13930,27 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4d45afe4-79dc-54c1-969b-ea388b63e6ab")
+		(uuid "b2ea8c0c-c33d-5ae1-90da-e18a74bcfdc8")
 	)
 	(wire
 		(pts
-			(xy 152.4 111.76) (xy 147.32 111.76)
+			(xy 232.41 91.44) (xy 226.06 91.44)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b30fe73b-1e38-5738-9ea9-d67bfcb52eb4")
+		(uuid "4d75af33-bc91-5567-ab21-670ec6cac6d4")
 	)
-	(wire
-		(pts
-			(xy 147.32 111.76) (xy 147.32 121.92)
+	(label "VOL_R"
+		(at 226.06 91.44 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
 		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "32845f8d-0fce-5349-8fc8-a3842ca91fc6")
-	)
-	(wire
-		(pts
-			(xy 147.32 121.92) (xy 172.72 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "201639ea-05fa-518e-ad75-8c74084d01c9")
-	)
-	(wire
-		(pts
-			(xy 172.72 121.92) (xy 172.72 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fca72c7d-cc2f-5bef-8830-a4ab117e8d0b")
-	)
-	(wire
-		(pts
-			(xy 172.72 91.44) (xy 232.41 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "112839a4-58ff-57d3-ae2e-49feb23fc6ac")
+		(uuid "c36b7580-8d44-5ebf-b7b3-c1a7b6bd674f")
 	)
 	(symbol
 		(lib_id "amp:C_1u_0805")
@@ -14063,7 +14054,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a971b17d-74fe-5fd1-8152-93b0005ddd5c")
+		(uuid "4d45afe4-79dc-54c1-969b-ea388b63e6ab")
 	)
 	(wire
 		(pts
@@ -14073,7 +14064,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d8a80270-6d33-5f49-ae87-f0f52e74d3f5")
+		(uuid "b30fe73b-1e38-5738-9ea9-d67bfcb52eb4")
 	)
 	(wire
 		(pts
@@ -14083,7 +14074,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ae9990fa-97d1-55db-9a12-8a8d76c2023c")
+		(uuid "32845f8d-0fce-5349-8fc8-a3842ca91fc6")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -14252,7 +14243,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c7351d0e-8e3a-5edc-a9a8-475b0664a56e")
+		(uuid "201639ea-05fa-518e-ad75-8c74084d01c9")
 	)
 	(wire
 		(pts
@@ -14262,7 +14253,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f7385e80-d07d-5d2e-a98e-0c4309746fde")
+		(uuid "fca72c7d-cc2f-5bef-8830-a4ab117e8d0b")
 	)
 	(wire
 		(pts
@@ -14272,7 +14263,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fe95b036-7b01-52bf-86ca-0a19aa65e190")
+		(uuid "112839a4-58ff-57d3-ae2e-49feb23fc6ac")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -14339,16 +14330,38 @@
 			)
 		)
 	)
-	(text "ボリュームの GND の近くで GND につなぐ"
+	(text "C31・C33 はボリュームの GND の"
 		(exclude_from_sim no)
-		(at 195.58 84.84 0)
+		(at 190.5 79.76 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "5ba4968f-b4b7-5d70-ac3b-235ffdd32743")
+		(uuid "91803a14-b2d5-5b50-85d0-624be2d22973")
+	)
+	(text "近くで GND につなぐ"
+		(exclude_from_sim no)
+		(at 190.5 82.55 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1f6c76a2-aa99-5274-a755-cd9d9e36fc94")
+	)
+	(text "ボリュームのワイパーから"
+		(exclude_from_sim no)
+		(at 190.5 70.1 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d99fb5bc-8cb0-561d-baf2-d51526ba2b21")
 	)
 	(symbol
 		(lib_id "amp:R_5k6_0603")
@@ -14452,7 +14465,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5148cf64-1820-59e6-8228-51f80c09511f")
+		(uuid "a971b17d-74fe-5fd1-8152-93b0005ddd5c")
 	)
 	(wire
 		(pts
@@ -14462,7 +14475,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "541c2f25-d9cd-5c90-9ea7-5501f932bb90")
+		(uuid "d8a80270-6d33-5f49-ae87-f0f52e74d3f5")
 	)
 	(wire
 		(pts
@@ -14472,7 +14485,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "598d7e54-6f9d-5e06-8393-3d9c03bcc642")
+		(uuid "ae9990fa-97d1-55db-9a12-8a8d76c2023c")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -14548,7 +14561,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "91803a14-b2d5-5b50-85d0-624be2d22973")
+		(uuid "335a9667-500a-5fef-8d5f-48e1d7b96ac5")
 	)
 	(symbol
 		(lib_id "amp:C_1u_0805")
@@ -14652,7 +14665,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9e4b70cd-8250-51ef-835a-0cd8caa7328a")
+		(uuid "c7351d0e-8e3a-5edc-a9a8-475b0664a56e")
 	)
 	(wire
 		(pts
@@ -14662,7 +14675,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e9478e13-adb2-5f77-a48a-dea178a4fdaf")
+		(uuid "f7385e80-d07d-5d2e-a98e-0c4309746fde")
 	)
 	(wire
 		(pts
@@ -14672,7 +14685,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e0d6d1ae-2f70-5230-882e-50635fd44b08")
+		(uuid "fe95b036-7b01-52bf-86ca-0a19aa65e190")
 	)
 	(wire
 		(pts
@@ -14682,7 +14695,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "39116592-70d1-5c74-a749-cf85f3ac2117")
+		(uuid "5148cf64-1820-59e6-8228-51f80c09511f")
 	)
 	(wire
 		(pts
@@ -14692,7 +14705,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "53838bbb-e344-519b-9f80-97739418c53f")
+		(uuid "541c2f25-d9cd-5c90-9ea7-5501f932bb90")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -14768,7 +14781,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1f6c76a2-aa99-5274-a755-cd9d9e36fc94")
+		(uuid "609d660a-a3ce-5dd7-9e57-0388196b9b56")
 	)
 	(symbol
 		(lib_id "amp:R_4k7_0603")
@@ -14872,7 +14885,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "60b7fc40-7068-5757-817c-019efd82d8e4")
+		(uuid "598d7e54-6f9d-5e06-8393-3d9c03bcc642")
 	)
 	(symbol
 		(lib_id "amp:C_47p_0603")
@@ -14976,7 +14989,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "af3f63cc-60fe-5be4-87f2-bd9d81f82258")
+		(uuid "9e4b70cd-8250-51ef-835a-0cd8caa7328a")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -15051,7 +15064,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "454c379c-cb0d-5e84-9dde-3c9b601d4290")
+		(uuid "e9478e13-adb2-5f77-a48a-dea178a4fdaf")
 	)
 	(wire
 		(pts
@@ -15061,7 +15074,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "81612556-014f-5a94-9853-892e23c794d1")
+		(uuid "e0d6d1ae-2f70-5230-882e-50635fd44b08")
 	)
 	(wire
 		(pts
@@ -15071,7 +15084,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1b7cab20-a4f9-5d32-b7aa-d09f485ae003")
+		(uuid "39116592-70d1-5c74-a749-cf85f3ac2117")
 	)
 	(wire
 		(pts
@@ -15081,7 +15094,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2842f619-3c12-5b9b-b5b9-4511add65c7e")
+		(uuid "53838bbb-e344-519b-9f80-97739418c53f")
 	)
 	(wire
 		(pts
@@ -15091,7 +15104,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b413e6b8-41e7-5f4d-8324-689c1bbfbc5f")
+		(uuid "60b7fc40-7068-5757-817c-019efd82d8e4")
 	)
 	(wire
 		(pts
@@ -15101,7 +15114,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9c0f58ec-063d-5d2d-ab3f-f39048b18800")
+		(uuid "af3f63cc-60fe-5be4-87f2-bd9d81f82258")
 	)
 	(wire
 		(pts
@@ -15111,7 +15124,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ce06d335-ae55-50e5-9646-6640a57e82ea")
+		(uuid "454c379c-cb0d-5e84-9dde-3c9b601d4290")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -15187,7 +15200,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d99fb5bc-8cb0-561d-baf2-d51526ba2b21")
+		(uuid "7e8941ee-f21c-5896-892d-8f8c1988c936")
 	)
 	(text "400kHz（AM2〜0 = 000）"
 		(exclude_from_sim no)
@@ -15198,7 +15211,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "335a9667-500a-5fef-8d5f-48e1d7b96ac5")
+		(uuid "0cf13145-adf6-531c-831a-c5f131ace5da")
 	)
 	(symbol
 		(lib_id "amp:C_220n_0603")
@@ -15304,7 +15317,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "327dfc9a-7be3-5a12-b66f-3c766b102c87")
+		(uuid "81612556-014f-5a94-9853-892e23c794d1")
 	)
 	(symbol
 		(lib_id "amp:C_330p_0603")
@@ -15665,7 +15678,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8cf65003-ac2d-5db1-bf12-7bd3792cd138")
+		(uuid "1b7cab20-a4f9-5d32-b7aa-d09f485ae003")
 	)
 	(symbol
 		(lib_id "amp:C_680n_1206")
@@ -16189,7 +16202,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8a3e229b-60a7-527c-b1af-925b1f15080e")
+		(uuid "2842f619-3c12-5b9b-b5b9-4511add65c7e")
 	)
 	(symbol
 		(lib_id "amp:C_330p_0603")
@@ -16550,7 +16563,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "47a774a5-6bc7-5928-b319-cc26f299cf72")
+		(uuid "b413e6b8-41e7-5f4d-8324-689c1bbfbc5f")
 	)
 	(symbol
 		(lib_id "amp:C_680n_1206")
@@ -17074,7 +17087,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "acedbdd4-02d7-537b-9051-54780b8a1381")
+		(uuid "9c0f58ec-063d-5d2d-ab3f-f39048b18800")
 	)
 	(symbol
 		(lib_id "amp:C_330p_0603")
@@ -17435,7 +17448,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8edab57b-284b-558e-adf2-a86513137ce6")
+		(uuid "ce06d335-ae55-50e5-9646-6640a57e82ea")
 	)
 	(symbol
 		(lib_id "amp:C_680n_1206")
@@ -17959,7 +17972,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2190e9f8-e410-5896-abe1-db49bde46094")
+		(uuid "327dfc9a-7be3-5a12-b66f-3c766b102c87")
 	)
 	(symbol
 		(lib_id "amp:C_330p_0603")
@@ -18320,7 +18333,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f21bbc63-c27a-52a2-9bf3-aca6355dcece")
+		(uuid "8cf65003-ac2d-5db1-bf12-7bd3792cd138")
 	)
 	(symbol
 		(lib_id "amp:C_680n_1206")
@@ -18749,7 +18762,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "609d660a-a3ce-5dd7-9e57-0388196b9b56")
+		(uuid "fbb4824f-cea4-5885-9a23-c1286f85f8c0")
 	)
 	(text "スナバ"
 		(exclude_from_sim no)
@@ -18760,7 +18773,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "7e8941ee-f21c-5896-892d-8f8c1988c936")
+		(uuid "f83951c4-a7b9-5a58-8163-ea1f183ff3e8")
 	)
 	(text "LC フィルタ（遮断 約 61kHz）"
 		(exclude_from_sim no)
@@ -18771,7 +18784,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "0cf13145-adf6-531c-831a-c5f131ace5da")
+		(uuid "6f5df816-924a-5d59-ba5d-5b1352cce8a5")
 	)
 	(text "ゾーベル"
 		(exclude_from_sim no)
@@ -18782,7 +18795,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fbb4824f-cea4-5885-9a23-c1286f85f8c0")
+		(uuid "9ed04935-1a49-5cba-952f-bdec28139507")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
@@ -18861,7 +18874,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bbc29327-f08b-5530-a6c9-15e50486a2de")
+		(uuid "8a3e229b-60a7-527c-b1af-925b1f15080e")
 	)
 	(wire
 		(pts
@@ -18871,7 +18884,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "877340c5-27c0-549f-932e-87a0a4f0eb2a")
+		(uuid "47a774a5-6bc7-5928-b319-cc26f299cf72")
 	)
 	(wire
 		(pts
@@ -18881,7 +18894,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "27f63335-9410-5c3e-bddb-54b5f087f83f")
+		(uuid "acedbdd4-02d7-537b-9051-54780b8a1381")
 	)
 	(wire
 		(pts
@@ -18891,7 +18904,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "49e79fb1-88ca-553b-bbeb-2509fe65849d")
+		(uuid "8edab57b-284b-558e-adf2-a86513137ce6")
 	)
 	(wire
 		(pts
@@ -18901,7 +18914,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e758dbec-2510-57fe-9a28-b18fff07d731")
+		(uuid "2190e9f8-e410-5896-abe1-db49bde46094")
 	)
 	(wire
 		(pts
@@ -18911,7 +18924,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fd99fc92-8725-5326-b162-ae9b8e2456be")
+		(uuid "f21bbc63-c27a-52a2-9bf3-aca6355dcece")
 	)
 	(text "スピーカー L（1 = ＋、2 = −）"
 		(exclude_from_sim no)
@@ -18922,7 +18935,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f83951c4-a7b9-5a58-8163-ea1f183ff3e8")
+		(uuid "0887ad5d-9ab8-54b5-a941-817451dac95d")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
@@ -19001,7 +19014,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5dd3c01e-bc34-5258-b620-9e89e5d4e8eb")
+		(uuid "bbc29327-f08b-5530-a6c9-15e50486a2de")
 	)
 	(wire
 		(pts
@@ -19011,7 +19024,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "69222cf7-af2c-5fc6-83af-cbf19d5d1bd9")
+		(uuid "877340c5-27c0-549f-932e-87a0a4f0eb2a")
 	)
 	(wire
 		(pts
@@ -19021,7 +19034,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c01850bb-c7d2-5310-a72e-0639c64b7c40")
+		(uuid "27f63335-9410-5c3e-bddb-54b5f087f83f")
 	)
 	(wire
 		(pts
@@ -19031,7 +19044,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "05d40cca-70a7-5091-b4c6-2fa51ee9c13f")
+		(uuid "49e79fb1-88ca-553b-bbeb-2509fe65849d")
 	)
 	(wire
 		(pts
@@ -19041,7 +19054,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9afeb5b9-9c2c-54d8-9ba1-09ab1ad362f6")
+		(uuid "e758dbec-2510-57fe-9a28-b18fff07d731")
 	)
 	(wire
 		(pts
@@ -19051,7 +19064,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ae4438ce-1f93-53e5-897f-136ae111d334")
+		(uuid "fd99fc92-8725-5326-b162-ae9b8e2456be")
 	)
 	(text "スピーカー R（1 = ＋、2 = −）"
 		(exclude_from_sim no)
@@ -19062,7 +19075,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6f5df816-924a-5d59-ba5d-5b1352cce8a5")
+		(uuid "521cda81-e12d-54ec-9fa2-07a7403c9447")
 	)
 	(text "BTL 出力：スピーカーの − は GND ではない"
 		(exclude_from_sim no)
@@ -19073,7 +19086,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9ed04935-1a49-5cba-952f-bdec28139507")
+		(uuid "a7af3342-d4d7-5fb6-96aa-607066de54c0")
 	)
 	(text "3. オペアンプ電源（100Ω＋220µF）と中点電圧 VREF"
 		(exclude_from_sim no)
@@ -19085,7 +19098,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "0887ad5d-9ab8-54b5-a941-817451dac95d")
+		(uuid "ecd467d7-406e-5e8b-ba3b-dad5ac1b90ce")
 	)
 	(symbol
 		(lib_id "amp:R_100R_2512")
@@ -19189,7 +19202,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7eca28b4-5dc5-55c9-bd77-cd7c4c21b689")
+		(uuid "5dd3c01e-bc34-5258-b620-9e89e5d4e8eb")
 	)
 	(symbol
 		(lib_id "power:+24V")
@@ -19264,7 +19277,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "56e78f96-9a42-5f3c-b538-7399fd08e0c7")
+		(uuid "69222cf7-af2c-5fc6-83af-cbf19d5d1bd9")
 	)
 	(wire
 		(pts
@@ -19274,7 +19287,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8a386fce-13a9-5a6a-a4a2-b9cff1c1f3d6")
+		(uuid "c01850bb-c7d2-5310-a72e-0639c64b7c40")
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
@@ -19768,7 +19781,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1f006e73-f94c-5ca1-be6c-c885a3400fff")
+		(uuid "05d40cca-70a7-5091-b4c6-2fa51ee9c13f")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -20261,7 +20274,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ce460585-5a05-54c0-83ba-f945ae97bca8")
+		(uuid "9afeb5b9-9c2c-54d8-9ba1-09ab1ad362f6")
 	)
 	(wire
 		(pts
@@ -20271,7 +20284,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6373483b-498d-58b1-a59a-0edab9db69dd")
+		(uuid "ae4438ce-1f93-53e5-897f-136ae111d334")
 	)
 	(label "VREF"
 		(at 127.0 187.96 0)
@@ -20281,7 +20294,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "17dd1354-313f-5ecf-8349-247e835ce3dd")
+		(uuid "6cda1632-bd64-5aa6-b7fb-1bc4d54116b9")
 	)
 	(text "約 11.5V（オペアンプ電源の半分）"
 		(exclude_from_sim no)
@@ -20292,7 +20305,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "521cda81-e12d-54ec-9fa2-07a7403c9447")
+		(uuid "e8a99f73-3da1-5ecc-9767-887c42213d48")
 	)
 	(text "遮断 約 7Hz。D 級のスイッチングノイズを除く"
 		(exclude_from_sim no)
@@ -20303,7 +20316,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a7af3342-d4d7-5fb6-96aa-607066de54c0")
+		(uuid "7d7f8020-6192-5118-980b-28a6797f9b07")
 	)
 	(text "4. ポップ音対策：電源が約 17.8V を超えて約 1.9 秒後にアンプを起動"
 		(exclude_from_sim no)
@@ -20315,7 +20328,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ecd467d7-406e-5e8b-ba3b-dad5ac1b90ce")
+		(uuid "69b72dd8-878e-5b8e-b51e-4cd2bb05593a")
 	)
 	(wire
 		(pts
@@ -20325,7 +20338,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b63c97a5-9bf2-5714-b6cb-ff1db5946cd0")
+		(uuid "7eca28b4-5dc5-55c9-bd77-cd7c4c21b689")
 	)
 	(symbol
 		(lib_id "power:+24V")
@@ -20723,7 +20736,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f06525bf-372e-568c-8744-a71b06292a93")
+		(uuid "56e78f96-9a42-5f3c-b538-7399fd08e0c7")
 	)
 	(wire
 		(pts
@@ -20733,7 +20746,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9828adb4-d1b5-588e-9bce-ce31c052f694")
+		(uuid "8a386fce-13a9-5a6a-a4a2-b9cff1c1f3d6")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -21080,7 +21093,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ba34017c-3f36-5ec5-88e5-b49211edda2f")
+		(uuid "1f006e73-f94c-5ca1-be6c-c885a3400fff")
 	)
 	(wire
 		(pts
@@ -21090,7 +21103,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "323f659b-e06e-5017-91be-eb757d1b984f")
+		(uuid "ce460585-5a05-54c0-83ba-f945ae97bca8")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -21259,7 +21272,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0ed1e8ef-cb46-52ad-bec0-2bc989851b12")
+		(uuid "6373483b-498d-58b1-a59a-0edab9db69dd")
 	)
 	(wire
 		(pts
@@ -21269,7 +21282,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "de878fd8-4e15-53b6-84df-b97e2fdb0105")
+		(uuid "b63c97a5-9bf2-5714-b6cb-ff1db5946cd0")
 	)
 	(wire
 		(pts
@@ -21279,7 +21292,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f4ed71cb-8522-51b0-a5fc-8725f64a4774")
+		(uuid "f06525bf-372e-568c-8744-a71b06292a93")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -21676,7 +21689,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "981334a9-b6bd-5589-a624-46674e97d2dc")
+		(uuid "9828adb4-d1b5-588e-9bce-ce31c052f694")
 	)
 	(text "しきい値 0.405V × (430k+10k)/10k = 17.8V"
 		(exclude_from_sim no)
@@ -21687,7 +21700,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e8a99f73-3da1-5ecc-9767-887c42213d48")
+		(uuid "3311ccce-871f-5fba-8d59-29c9b789f11d")
 	)
 	(symbol
 		(lib_id "amp:C_330n_25V_0603")
@@ -21858,7 +21871,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1857ea0f-3e8a-5bf9-b05e-99cf4c8c2610")
+		(uuid "ba34017c-3f36-5ec5-88e5-b49211edda2f")
 	)
 	(no_connect
 		(at 127.0 241.3)
@@ -21872,7 +21885,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f72df65d-6a89-525b-8dd8-7c00ffe3b31e")
+		(uuid "323f659b-e06e-5017-91be-eb757d1b984f")
 	)
 	(wire
 		(pts
@@ -21882,7 +21895,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3474edd4-195a-520b-a604-3db733739a90")
+		(uuid "0ed1e8ef-cb46-52ad-bec0-2bc989851b12")
 	)
 	(wire
 		(pts
@@ -21892,7 +21905,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "695cde03-36e3-5282-8486-40c02759a365")
+		(uuid "de878fd8-4e15-53b6-84df-b97e2fdb0105")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -22128,7 +22141,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ae30eee4-dc5c-59b2-a958-10012818ff73")
+		(uuid "f4ed71cb-8522-51b0-a5fc-8725f64a4774")
 	)
 	(label "SDZ"
 		(at 167.64 233.68 0)
@@ -22138,7 +22151,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "5cad2623-b67a-533e-9c37-6df13bdfc105")
+		(uuid "3b2fa8fe-543b-5b4b-8939-206a662f12b1")
 	)
 	(text "5. の SDZ・FAULTZ へ"
 		(exclude_from_sim no)
@@ -22149,7 +22162,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "7d7f8020-6192-5118-980b-28a6797f9b07")
+		(uuid "f9811bff-2a5c-5fba-8064-70f4460c3cf0")
 	)
 	(text "遅延 330nF で約 1.9 秒"
 		(exclude_from_sim no)
@@ -22160,7 +22173,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "69b72dd8-878e-5b8e-b51e-4cd2bb05593a")
+		(uuid "1063652d-b12e-56b5-a251-47fa28dea4a7")
 	)
 	(junction
 		(at 33.02 226.06)
