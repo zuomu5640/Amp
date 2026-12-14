@@ -39,3 +39,13 @@ python -I -X utf8 check_netlist.py <作業フォルダ>/amp.net intended_nets.js
 
 - ERC：違反 0 件（警告も 0 件）。
 - ネットリスト照合：229 ピンすべてが意図どおり。分裂、短絡、未接続のどれもない。
+
+## シミュレーション（`sim/`）
+
+KiCad 同梱の `ngspice.dll` で回路の一部を検算するデッキ。`run_ngspice.py` で実行する（ngspice 単体のインストールは不要）。
+
+- `diff_receiver_ac.cir`：差動受けの周波数特性
+- `power_on_off.cir`：電源オン・オフ時のアンプ入力の電圧（ポップ音の目安）
+- `output_filter_ac.cir`：出力 LC フィルタの周波数特性
+
+2026-12-15 の検証結果は `reports/回路図検証_2026-12-15.md`。

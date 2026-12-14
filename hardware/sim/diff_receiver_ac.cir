@@ -1,0 +1,27 @@
+* 差動受け（U1A、L ch）の周波数特性
+* 部品番号は amp.kicad_sch に合わせている。オペアンプは理想（ゲイン 1e5）。
+* 入力は差動 1V（+0.5V / -0.5V）。結果は 0.3 倍 = -10.46dB になるはず。
+* 2026-12-15 の結果：20Hz -10.47dB、1kHz -10.46dB、20kHz -10.46dB、-3dB 点 約1.1Hz
+Vp inp 0 dc 0 ac 0.5
+Vn inn 0 dc 0 ac -0.5
+Vref vref 0 12
+R1 inp 0 100k
+R2 inn 0 100k
+C1 acp inp 22u
+C2 acn inn 22u
+R10 acp dp 10k
+R11 dp vref 3k
+R12 acn dn 10k
+R13 dn pre 3k
+E1 pre 0 dp dn 1e5
+C5 pre top 22u
+* ボリューム（10k）を最大にした状態
+Rpot top 0 10k
+.control
+ac dec 10 1 100k
+meas ac g20 find vdb(top) at=20
+meas ac g1k find vdb(top) at=1k
+meas ac g20k find vdb(top) at=20k
+meas ac f3 when vdb(top)=-13.46 rise=1
+.endc
+.end

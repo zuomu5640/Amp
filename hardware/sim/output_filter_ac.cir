@@ -1,0 +1,25 @@
+* 出力 LC フィルタ（L1・C54・ゾーベル C58+R44）の周波数特性
+* BTL の片側だけを計算する。6Ω のスピーカーは、片側から見ると 3Ω（中点が仮想 GND）。
+* 2026-12-15 の結果
+*   負荷 3Ω（6Ω スピーカー）：20kHz +0.13dB、ピーク +0.17dB（26kHz）、400kHz -32.7dB
+*   負荷 2Ω（4Ω）           ：20kHz -0.75dB
+*   負荷 4Ω（8Ω）           ：20kHz +0.49dB、ピーク +1.5dB（46kHz）
+*   無負荷                   ：ピーク +39dB（60kHz、ゾーベルで抑えられる範囲）
+Vin in 0 ac 1
+L1 in out 10u
+C54 out 0 0.68u
+C58 out z 10n
+R44 z 0 3.3
+Rl out 0 {rl}
+.param rl=3
+.control
+foreach r 3 2 4 1e6
+  alterparam rl = $r
+  reset
+  ac dec 50 1k 1meg
+  meas ac g20k find vdb(out) at=20k
+  meas ac pk max vdb(out)
+  meas ac g400k find vdb(out) at=400k
+end
+.endc
+.end

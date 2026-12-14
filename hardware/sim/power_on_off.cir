@@ -1,0 +1,71 @@
+* 電源オン・オフ時の、差動受け → ボリューム → TPA3128D2 入力 の過渡
+* 目的：SDZ が切り替わる瞬間に、アンプ入力（x）に残る電圧を見る（ポップ音の大きさの目安）。
+*
+* 仮定（簡略モデル）
+*  - アダプタ 24V を 10ms で立ち上げ、t=6s で電源スイッチを切る。
+*  - PVCC の負荷：TPA3128D2 無音時 約23mA（1043Ω）、LED 2.4mA、78L05 系 4mA、SENSE 分圧。
+*    合計 約40mA。PVCC のコンデンサは 220µF ×2 ＋ セラミック（450µF）。
+*  - SDZ はこのモデルには入れていない。TPS3808 のしきい値 17.8V を PVCC が
+*    上下に横切る時刻を ton / toff として測り、その時点の電圧を読む。
+*    オン時は ton + 1.89 秒（遅延）で SDZ が High になる。
+*  - オペアンプは出力が 0.5V 〜 OPA_VCC-1.5V に制限される理想アンプ。
+*  - DAC は出力インピーダンス 0.12Ω、無信号。
+*  - ボリュームは最大（上端 = ワイパー）。TPA3128D2 の入力インピーダンスは 60kΩ（20dB）。
+*
+* 変えてみる値
+*  - DAC を抜いた状態：Rsrc を 1e9 に
+*  - 入力コンデンサのばらつき：C1 = 26.4u、C2 = 17.6u（±20%）
+*
+* 2026-12-15 の結果（DAC 接続、公称値）
+*  ton = 13.7ms、SDZ High 時点（1.903s）の x = -12mV
+*  toff = 6.115s（スイッチを切ってから 115ms）、その時点の x = -0.38V
+*    → アンプ出力では ×10 で 約3.8V（最大音量）。普段の音量（つまみ -15dB）で 約0.7V。
+*  しきい値を 21V にした場合（R23 = 510k 相当）の x = -0.10V（約 1/4）
+.param rsrc=0.12
+Vs src 0 pwl(0 0 10m 0 15m 24)
+S1 src pvcc sw 0 swm
+Vsw sw 0 pwl(0 1 6 1 6.0001 0)
+.model swm sw(vt=0.5 ron=0.05 roff=1e9)
+Cb pvcc 0 450u
+Ramp pvcc 0 1043
+Rled pvcc 0 10k
+Rreg pvcc 0 6k
+Rsen pvcc 0 440k
+* [4] オペアンプ電源と中点電圧
+R20 pvcc opv 100
+C10 opv 0 220u
+Rop opv 0 2.75k
+R21 opv vref 10k
+R22 vref 0 10k
+C12 vref 0 22u
+* DAC（無信号）
+Vdp inp 0 0
+Vdn inn 0 0
+Rs1 inp jp {rsrc}
+Rs2 inn jn {rsrc}
+R1 jp 0 100k
+R2 jn 0 100k
+C1 acp jp 22u
+C2 acn jn 22u
+R10 acp dp 10k
+R11 dp vref 3k
+R12 acn dn 10k
+R13 dn pre 3k
+B1 pre 0 V = max(0.5, min(v(opv)-1.5, v(vref) + 1e4*(v(dp)-v(dn))))
+C5 pre top 22u
+Rpot top 0 10k
+* TPA3128D2 の入力：C30 と入力インピーダンス 60k
+C30 top x 1u
+Rin x 0 60k
+.control
+tran 1m 6.5 uic
+meas tran ton when v(pvcc)=17.8 rise=1
+meas tran toff when v(pvcc)=17.8 fall=1
+meas tran x_on find v(x) at=1.903
+meas tran x_off find v(x) when v(pvcc)=17.8 fall=1
+meas tran t21 when v(pvcc)=21 fall=1
+meas tran x21 find v(x) when v(pvcc)=21 fall=1
+meas tran vref_run find v(vref) at=5.9
+meas tran opv_run find v(opv) at=5.9
+.endc
+.end
