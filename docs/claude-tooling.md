@@ -13,7 +13,8 @@
 ## 使う道具（優先順）
 
 1. **公式 kicad-cli**：ERC・DRC・回路図と基板の照合・PDF・レンダー画像・ガーバー・BOM/CPL の出力に使う。
-   - apt で入る KiCad は 7.0.11 で古いため使わない。公式 Docker イメージ `kicad/kicad:<版>` を registry-1.docker.io から取得して展開し、chroot で動かす。
+   - **ユーザーの PC（Windows 11 Home）で動くセッション**：KiCad **10.0.7** がインストール済み。`"C:/Program Files/KiCad/10.0/bin/kicad-cli.exe"` をそのまま使う（Docker は不要）。2026-12-14 確認。
+   - **クラウド環境のセッション**：apt で入る KiCad は 7.0.11 で古いため使わない。公式 Docker イメージ `kicad/kicad:<版>` を registry-1.docker.io から取得して展開し、chroot で動かす。版はユーザーの KiCad と同じ 10 系にする。
    - ERC/DRC には必ず `--exit-code-violations` を付ける。付けないと、違反があっても exit 0 になる。
      - `kicad-cli sch erc --format json --severity-all --exit-code-violations`
      - `kicad-cli pcb drc --format json --schematic-parity --exit-code-violations`
@@ -46,7 +47,7 @@ D 級アンプやオーディオに特化した Claude 用スキルは存在し�
 
 ## 未確定事項（ユーザーに確認中）
 
-- ユーザーの KiCad のバージョンと OS。検査に使う kicad-cli はこれと同じメジャーバージョンにする。
+- ~~ユーザーの KiCad のバージョンと OS~~ → KiCad 10.0.7、Windows 11 Home（2026-12-14 確認済み）。
 - KiCad プロジェクトを `hardware/` に push する運用にするか。
 - 部品の在庫確認を目視にするか、接続許可リストに JLCPCB 関連ホストを追加するか。
 - kicad-cli を SessionStart フックで入れるか、クラウド環境のセットアップスクリプトで入れるか。
