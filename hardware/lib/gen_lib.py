@@ -57,7 +57,7 @@ def rect(x0, y0, x1, y1):
             f'\t\t\t\t(stroke\n\t\t\t\t\t(width 0.254)\n\t\t\t\t\t(type default)\n\t\t\t\t)\n'
             f'\t\t\t\t(fill\n\t\t\t\t\t(type background)\n\t\t\t\t)\n\t\t\t)\n')
 
-def ic(name, ref, value, fp, lcsc, mpn, mfr, desc, ds, kw, left, right, bottom, top=(), w=20.32):
+def ic(name, ref, value, fp, lcsc, mpn, mfr, desc, ds, kw, left, right, bottom, top=(), w=20.32, pos=True):
     """left/right/top/bottom: list of (etype, name, num) or None for gap."""
     pitch = 2.54
     n = max(len(left), len(right)) + (2 if bottom else 0)
@@ -66,7 +66,7 @@ def ic(name, ref, value, fp, lcsc, mpn, mfr, desc, ds, kw, left, right, bottom, 
     bot_y = top_y - (n + 1) * pitch
     hw = w / 2
     s = (f'\t(symbol {q(name)}\n\t\t(pin_names\n\t\t\t(offset 1.016)\n\t\t)\n\t\t(exclude_from_sim no)\n'
-         f'\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(in_pos_files yes)\n\t\t(duplicate_pin_numbers_are_jumpers no)\n')
+         f'\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(in_pos_files {"yes" if pos else "no"})\n\t\t(duplicate_pin_numbers_are_jumpers no)\n')
     s += prop("Reference", ref, (-hw, top_y + 1.27, 0), hide=False, justify="left")
     s += prop("Value", value, (-hw, round(bot_y - (7.62 if bottom else 1.27), 2), 0), hide=False, justify="left")
     s += prop("Footprint", fp)
@@ -98,7 +98,9 @@ syms.append(renamed("Device", "C", "Base_C"))
 syms.append(renamed("Device", "C_Polarized", "Base_C_Polarized"))
 syms.append(renamed("Device", "L", "Base_L"))
 syms.append(renamed("Device", "D_Schottky", "Base_D_Schottky"))
-syms.append(renamed("Device", "Fuse", "Base_Fuse"))
+# 手はんだ部品は JLCPCB の部品配置データ（CPL）に載せない
+syms.append(renamed("Device", "C_Polarized", "Base_C_Polarized_HandSolder").replace("(in_pos_files yes)", "(in_pos_files no)"))
+syms.append(renamed("Device", "Fuse", "Base_Fuse_HandSolder").replace("(in_pos_files yes)", "(in_pos_files no)"))
 syms.append(renamed("Amplifier_Operational", "LM2904", "Base_OpAmp_Dual"))
 syms.append(renamed("Regulator_Linear", "MC78L05_SOT89", "Base_78L05_SOT89"))
 
@@ -138,13 +140,13 @@ for n, v, pk, lc, mpn, mfr, d in CAP:
     syms.append(derived(n, "Base_C", "C", v, FP_C[pk], lc, mpn, mfr, d, kw="C cap capacitor"))
 syms.append(derived("CP_22u_35V_SMD", "Base_C_Polarized", "C", "22u 35V", "Capacitor_SMD:CP_Elec_5x5.8", "C336199",
                     "EEE-FK1V220R", "Panasonic", "22µF 35V 電解 表面実装 φ5×5.8（直流カット・Vref）", kw="CP cap electrolytic"))
-syms.append(derived("CP_220u_35V_THT", "Base_C_Polarized", "C", "220u 35V", "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm", "",
+syms.append(derived("CP_220u_35V_THT", "Base_C_Polarized_HandSolder", "C", "220u 35V", "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm", "",
                     "35ZLH220MEFC8X11.5", "Rubycon", "220µF 35V 105℃ 低ESR φ8×11.5 リード（手はんだ、秋月 102718）", kw="CP cap electrolytic"))
 syms.append(derived("L_10u_SRP1265A", "Base_L", "L", "10u", "amp:L_Bourns_SRP1265A", "C840531", "SRP1265A-100M", "Bourns",
                     "10µH 10A 16.5mΩ シールド 13.5×12.5mm（出力フィルタ）", kw="L inductor", refat=(-1.27, 0, 90), valat=(1.905, 0, 90)))
 syms.append(derived("D_SS54", "Base_D_Schottky", "D", "SS54", "Diode_SMD:D_SMA", "C22452", "SS54", "MDD",
                     "ショットキー 40V 5A SMA（逆接続保護）", kw="diode schottky", refat=(0, 2.54, 0), valat=(0, -2.54, 0)))
-syms.append(derived("F_MF-563_T4A", "Base_Fuse", "F", "T4A", "amp:Fuseholder_5x20mm_Marushin_MF-563", "",
+syms.append(derived("F_MF-563_T4A", "Base_Fuse_HandSolder", "F", "T4A", "amp:Fuseholder_5x20mm_Marushin_MF-563", "",
                     "MF-563 + 0034.3123", "Marushin / SCHURTER", "ヒューズホルダー MF-563（秋月 114929）＋ T4A 5×20mm タイムラグ（手はんだ）", kw="fuse"))
 syms.append(derived("NE5532DR", "Base_OpAmp_Dual", "U", "NE5532", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", "C7426", "NE5532DR", "Texas Instruments",
                     "デュアル低雑音オペアンプ SOIC-8（差動受け）", ds="https://www.ti.com/lit/ds/symlink/ne5532.pdf", kw="dual opamp",
@@ -176,7 +178,7 @@ L = [("passive", "T/L+", "T"), ("passive", "R1/L-", "R1"), ("passive", "R2/R+", 
      ("passive", "B/SW", "B"), ("passive", "TC/SW", "TC")]
 syms.append(ic("Jack_4.4mm_NBA1-24-001", "J", "NBA1-24-001", "amp:Jack_4.4mm_NipponDics_NBA1-24-001", "",
                "NBA1-24-001", "日本ディックス", "4.4mm 5極バランスジャック 基板取付 L型 検出スイッチ付き（秋月 130256、手はんだ）。JEITA RC-8141C: T=L+ R1=L- R2=R+ R3=R- S=GND。B-TC は挿入検出スイッチ",
-               "https://akizukidenshi.com/goodsaffix/NBA1-24-001.pdf", "audio jack 4.4mm balanced pentaconn", [], L, [], w=10.16))
+               "https://akizukidenshi.com/goodsaffix/NBA1-24-001.pdf", "audio jack 4.4mm balanced pentaconn", [], L, [], w=10.16, pos=False))
 
 lib = "(kicad_symbol_lib\n\t(version 20251024)\n\t(generator \"amp_lib_gen\")\n\t(generator_version \"10.0\")\n" + "".join(syms) + ")\n"
 io.open(OUT + "/amp.kicad_sym", "w", encoding="utf-8", newline="\n").write(lib)
@@ -234,7 +236,11 @@ for num, x, y in [("1", -0.975, -0.65), ("2", -0.975, 0), ("3", -0.975, 0.65), (
     src, k = re.subn(r'\(pad "%s" smd roundrect\n\t\t\(at [^)]*\)\n\t\t\(size [^)]*\)' % num,
                      f'(pad "{num}" smd roundrect\n\t\t(at {x} {y})\n\t\t(size 0.45 0.3)', src)
     assert k == 1, num
-# 外側に広がった分、コートヤードを確認するため数値を表示
+# EP のペースト：TI EXAMPLE STENCIL DESIGN（p.35）1.0×0.7 を Y=±0.45 に 2 個
+for yy in ("-0.4", "0.4"):
+    src, k = re.subn(r'\(pad "" smd roundrect\n\t\t\(at 0 %s\)\n\t\t\(size 0.81 0.64\)' % yy,
+                     '(pad "" smd roundrect\n\t\t(at 0 %s)\n\t\t(size 1 0.7)' % ("-0.45" if yy[0] == "-" else "0.45"), src)
+    assert k == 1, yy
 io.open(f"{OUT}/amp.pretty/{n}.kicad_mod", "w", encoding="utf-8", newline="\n").write(src)
 
 # 3) 日本ディックス NBA1-24-001（4.4mm 5極、基板取付）。参考基板孔寸法（t1.6）より
@@ -245,19 +251,19 @@ b = fp_header(n, "日本ディックス NBA1-24-001 4.4mm 5極ジャック（基
 b += box(-3.5, -3.45, 0, 3.45, "F.Fab", 0.1)      # 先端の筒（φ6.5 → 図面 6.9 幅）
 b += box(0, -4.25, 18.7, 4.25, "F.Fab", 0.1)      # 本体 18.7×8.5
 b += line(-3.5, 0, 18.7, 0, "F.Fab", 0.05)
-b += box(-3.75, -5.2, 19.2, 5.2, "F.CrtYd", 0.05)
-b += line(0, -4.36, 18.81, -4.36, "F.SilkS", 0.12) + line(0, 4.36, 18.81, 4.36, "F.SilkS", 0.12)
+b += box(-3.75, -5.65, 19.2, 5.65, "F.CrtYd", 0.05)
+b += line(0, -5.35, 18.81, -5.35, "F.SilkS", 0.12) + line(0, 5.35, 18.81, 5.35, "F.SilkS", 0.12)  # パッド外端 ±5.1 の外
 b += line(-3.5, -4.6, -3.5, 4.6, "Dwgs.User", 0.1)
 b += (f'\t(fp_text user "パネル面"\n\t\t(at -3.5 -5.8 0)\n\t\t(layer "Dwgs.User")\n\t\t(effects\n\t\t\t(font\n\t\t\t\t(size 0.6 0.6)\n\t\t\t\t(thickness 0.1)\n\t\t\t)\n\t\t)\n\t)\n')
 b += text_fab(0)
-SL = dict(w=2.0, h=1.3, dx=1.5, dy=0.8)  # 長穴 1.5×0.8（図面 1.4×0.7+0.1 の上限）
+SL = dict(w=2.35, h=1.7, dx=1.5, dy=0.8)  # パッド＝メーカー図面の「はんだ用エリア」2.35×1.7（T は 1.7×2.4）。長穴 1.5×0.8（図面 1.4×0.7+0.1 の上限）
 for num, x in [("S", 1.6), ("R3", 4.3), ("R2", 7.0), ("R1", 9.7)]:
     for y in (-3.45, 3.45):
         b += tht(num, x, y, SL["w"], SL["h"], SL["dx"], SL["dy"])
-b += tht("B", 13.75, -4.1, SL["w"], SL["h"], SL["dx"], SL["dy"])
-b += tht("TC", 13.75, 4.1, SL["w"], SL["h"], SL["dx"], SL["dy"])
+b += tht("B", 13.75, -4.25, SL["w"], SL["h"], SL["dx"], SL["dy"])
+b += tht("TC", 13.75, 4.25, SL["w"], SL["h"], SL["dx"], SL["dy"])
 for y in (-2.4, 2.4):
-    b += tht("T", 17.5, y, SL["h"], SL["w"], SL["dy"], SL["dx"])   # 縦向きの長穴
+    b += tht("T", 17.5, y, 1.7, 2.4, SL["dy"], SL["dx"])   # 縦向きの長穴、はんだ用エリア 1.7×2.4
 save(n, b)
 
 # 4) マル信 MF-563 ヒューズホルダー（5×20mm、基板取付）。端子 幅1.2×厚0.4、ピッチ 21.8(+0.4)、本体 24.2×9.5
