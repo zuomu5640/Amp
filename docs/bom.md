@@ -99,8 +99,7 @@
 | 用途 | 数 | 品名・型番 | 店 | 単価 | 在庫 | 備考 |
 |---|---|---|---|---|---|---|
 | ボリューム | 1 | ALPS RK16312A0B85（2連 10kΩ、15A カーブ（対数）、Dカット軸 φ6×20mm、M7 ネジ、基板用ピン端子） | [Digi-Key](https://www.digikey.jp/ja/products/detail/alps-alpine/RK16312A0B85/21721497) | ¥1,239 | 865 | 仕様は [ALPS](https://tech.alpsalpine.com/e/products/detail/RK16312A0B85/) でも確認。ピン端子に線を直接はんだ付けする |
-| つまみ | 1 | **案 A**：サトーパーツ K-59-M-AG（φ30×16mm、アルミ削り出し、シルバー、イモネジ固定、天面スピン加工） | [秋月](https://akizukidenshi.com/catalog/g/g112530/) | ¥1,450 | 65 | 寸法と固定方法は合う。**指示線の有無は未確認、仕上げはヘアラインではない** |
-| 〃 | | **案 B**：Cliff FC7254（φ25×15mm、アルミ、シルバー、天面と側面に指示線、外周ローレット） | [Digi-Key](https://www.digikey.jp/ja/products/detail/cliff-electronic-components-ltd/FC7254/21406846) | ¥906 | 53 | 指示線あり。外周はローレット（滑り止めの刻み） |
+| つまみ（**確定**、2026-12-15） | 1 | サトーパーツ K-59-M-AG（φ30×16mm、アルミ削り出し、シルバー、イモネジ固定、天面スピン加工） | [秋月](https://akizukidenshi.com/catalog/g/g112530/) | ¥1,450 | 65 | 寸法と固定方法は合う。**指示線の有無は未確認、仕上げはヘアラインではない**（仕様書の好みとの違いは承知の上で採用）。ケースの高さ 43.6mm に対し、中央に付けると上下に約 6.8mm 余る。外した案 B：Cliff FC7254（φ25、指示線あり、外周ローレット、Digi-Key ¥906） |
 | 電源スイッチ | 1 | 1MS1-T1-B1-M1-Q-N（トグル、28VDC 5A、取付穴 6.35mm） | [秋月](https://akizukidenshi.com/catalog/g/g103774/) | ¥160 | 19,862 | DC 定格が明記されているもの。3 端子のうち 2 端子を使う |
 | DC ジャック | 1 | マル信 MJ-14SH（2.1mm、DC24V 3A、M8 ナット、樹脂ボディ） | [秋月](https://akizukidenshi.com/catalog/g/g131449/) | ¥190 | 1,768 | 定格は[資料](https://akizukidenshi.com/goodsaffix/MJ-14_5_SH.pdf)で確認。よく使われる MJ-10A などは 1A 以下で不可 |
 | 電源 LED | 1 | 3mm 赤 OSR5JA3Z74A ＋ 薄型リング LED-3 ＋ 金具 SPK-4X20S-NI | 秋月（[LED](https://akizukidenshi.com/catalog/g/g111577/)、[リング](https://akizukidenshi.com/catalog/g/g105099/)、[金具](https://akizukidenshi.com/catalog/g/g105101/)） | 約¥90 | あり | 24V から 10kΩ で約 2mA |
@@ -141,7 +140,7 @@
 
 | | 金額 |
 |---|---|
-| 手はんだ・パネル部品・アダプタ（つまみ案 A） | 約¥9,900 |
+| 手はんだ・パネル部品・アダプタ | 約¥9,900 |
 | ケース HEN110412S | 約¥5,920 |
 | **小計** | **約¥15,800** |
 
