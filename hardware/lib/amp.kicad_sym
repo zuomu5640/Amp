@@ -1427,164 +1427,6 @@
 		)
 		(embedded_fonts no)
 	)
-
-	(symbol "Base_78L05_SOT89"
-		(pin_names
-			(offset 0.254)
-		)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "U"
-			(at -3.81 3.175 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MC78L05_SOT89"
-			(at -0.635 3.175 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-89-3"
-			(at 0 5.08 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.onsemi.com/pub/Collateral/MC78L00A-D.PDF"
-			(at 0 -1.27 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Positive 100mA 30V Linear Regulator, Fixed Output 5V, SOT-89"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "Voltage Regulator 100mA Positive"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_fp_filters" "SOT?89*"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(symbol "Base_78L05_SOT89_0_1"
-			(rectangle
-				(start -5.08 1.905)
-				(end 5.08 -5.08)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type background)
-				)
-			)
-		)
-		(symbol "Base_78L05_SOT89_1_1"
-			(pin power_out line
-				(at 7.62 0 180)
-				(length 2.54)
-				(name "OUT"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at 0 -7.62 90)
-				(length 2.54)
-				(name "GND"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at -7.62 0 0)
-				(length 2.54)
-				(name "IN"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "3"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-		)
-		(embedded_fonts no)
-	)
 	(symbol "R_3R3_0603"
 		(extends "Base_R")
 		(property "Reference" "R"
@@ -1787,7 +1629,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "R_47R_0603"
+	(symbol "R_100R_2512"
 		(extends "Base_R")
 		(property "Reference" "R"
 			(at 2.032 0 90)
@@ -1799,7 +1641,7 @@
 				)
 			)
 		)
-		(property "Value" "47"
+		(property "Value" "100"
 			(at 0 0 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1809,7 +1651,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_2512_6332Metric"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1831,7 +1673,7 @@
 				)
 			)
 		)
-		(property "Description" "47Ω ±1% 0603（オペアンプ電源 RC）"
+		(property "Description" "100Ω ±1% 1W 2512（オペアンプ電源 RC。電源投入時の 220µF 充電パルスに耐えるため 2512）"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1842,7 +1684,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23182"
+		(property "LCSC" "C35218"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1853,7 +1695,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF470JT5E"
+		(property "MPN" "25121WF1000T4E"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2699,23 +2541,25 @@
 	(symbol "C_47p_0603"
 		(extends "Base_C")
 		(property "Reference" "C"
-			(at 2.032 0 90)
+			(at 0.635 2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "47p C0G"
-			(at 0 0 90)
+			(at 0.635 -2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
@@ -2800,23 +2644,25 @@
 	(symbol "C_330p_0603"
 		(extends "Base_C")
 		(property "Reference" "C"
-			(at 2.032 0 90)
+			(at 0.635 2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "330p C0G"
-			(at 0 0 90)
+			(at 0.635 -2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
@@ -2901,23 +2747,25 @@
 	(symbol "C_1n_0603"
 		(extends "Base_C")
 		(property "Reference" "C"
-			(at 2.032 0 90)
+			(at 0.635 2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "1n C0G"
-			(at 0 0 90)
+			(at 0.635 -2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
@@ -3002,23 +2850,25 @@
 	(symbol "C_10n_0603"
 		(extends "Base_C")
 		(property "Reference" "C"
-			(at 2.032 0 90)
+			(at 0.635 2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "10n"
-			(at 0 0 90)
+			(at 0.635 -2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
@@ -3103,23 +2953,25 @@
 	(symbol "C_100n_0603"
 		(extends "Base_C")
 		(property "Reference" "C"
-			(at 2.032 0 90)
+			(at 0.635 2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "100n"
-			(at 0 0 90)
+			(at 0.635 -2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
@@ -3204,23 +3056,25 @@
 	(symbol "C_220n_0603"
 		(extends "Base_C")
 		(property "Reference" "C"
-			(at 2.032 0 90)
+			(at 0.635 2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "220n"
-			(at 0 0 90)
+			(at 0.635 -2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
@@ -3305,23 +3159,25 @@
 	(symbol "C_330n_25V_0603"
 		(extends "Base_C")
 		(property "Reference" "C"
-			(at 2.032 0 90)
+			(at 0.635 2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "330n 25V"
-			(at 0 0 90)
+			(at 0.635 -2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
@@ -3406,23 +3262,25 @@
 	(symbol "C_1u_0603"
 		(extends "Base_C")
 		(property "Reference" "C"
-			(at 2.032 0 90)
+			(at 0.635 2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "1u X5R"
-			(at 0 0 90)
+			(at 0.635 -2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
@@ -3507,23 +3365,25 @@
 	(symbol "C_1u_0805"
 		(extends "Base_C")
 		(property "Reference" "C"
-			(at 2.032 0 90)
+			(at 0.635 2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "1u X7R"
-			(at 0 0 90)
+			(at 0.635 -2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
@@ -3608,23 +3468,25 @@
 	(symbol "C_680n_1206"
 		(extends "Base_C")
 		(property "Reference" "C"
-			(at 2.032 0 90)
+			(at 0.635 2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "680n"
-			(at 0 0 90)
+			(at 0.635 -2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
@@ -3709,23 +3571,25 @@
 	(symbol "C_10u_1210"
 		(extends "Base_C")
 		(property "Reference" "C"
-			(at 2.032 0 90)
+			(at 0.635 2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "10u"
-			(at 0 0 90)
+			(at 0.635 -2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
@@ -3810,23 +3674,25 @@
 	(symbol "CP_22u_35V_SMD"
 		(extends "Base_C_Polarized")
 		(property "Reference" "C"
-			(at 2.032 0 90)
+			(at 0.635 2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "22u 35V"
-			(at 0 0 90)
+			(at 0.635 -2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:CP_Elec_5x5.8"
@@ -3911,23 +3777,25 @@
 	(symbol "CP_220u_35V_THT"
 		(extends "Base_C_Polarized_HandSolder")
 		(property "Reference" "C"
-			(at 2.032 0 90)
+			(at 0.635 2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "220u 35V"
-			(at 0 0 90)
+			(at 0.635 -2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
@@ -4224,7 +4092,7 @@
 			)
 		)
 		(property "Value" "T4A"
-			(at 0 0 90)
+			(at -1.905 0 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4322,6 +4190,7 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "NE5532"
@@ -4332,6 +4201,7 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
@@ -4413,10 +4283,18 @@
 		)
 		(embedded_fonts no)
 	)
+
 	(symbol "78L05_SOT89"
-		(extends "Base_78L05_SOT89")
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U"
-			(at 0 4.445 0)
+			(at -3.81 3.175 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4426,16 +4304,40 @@
 			)
 		)
 		(property "Value" "78L05"
-			(at 0 3.175 0)
+			(at -0.635 3.175 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-89-3"
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.unisonic.com.tw/datasheet/78LXX.pdf"
+			(at 0 -1.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "5V 100mA レギュレータ SOT-89（1=OUT 2=GND 3=IN）。UTC 78L05G-AB3-R"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4446,7 +4348,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "ki_keywords" "Voltage Regulator 100mA Positive"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4457,7 +4359,7 @@
 				)
 			)
 		)
-		(property "Description" "5V 100mA レギュレータ SOT-89（1=OUT 2=GND 3=IN）"
+		(property "ki_fp_filters" "SOT?89*"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4501,14 +4403,72 @@
 				)
 			)
 		)
-		(property "ki_keywords" "regulator"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
+		(symbol "78L05_SOT89_0_1"
+			(rectangle
+				(start -5.08 1.905)
+				(end 5.08 -5.08)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "78L05_SOT89_1_1"
+			(pin power_out line
+				(at 7.62 0 180)
+				(length 2.54)
+				(name "OUT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -7.62 90)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -7.62 0 0)
+				(length 2.54)
+				(name "IN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
 				)
 			)
 		)

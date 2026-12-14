@@ -22,6 +22,7 @@ def renamed(lib, name, new):
     b = stock_block(lib, name)
     b = b.replace(f'(symbol "{name}"', f'(symbol "{new}"')
     b = b.replace(f'(symbol "{name}_', f'(symbol "{new}_')
+    BASES[new] = b
     return b
 
 def prop(name, val, at=(0, 0, 0), hide=True, justify=None):
@@ -31,10 +32,19 @@ def prop(name, val, at=(0, 0, 0), hide=True, justify=None):
             f'\t\t\t(show_name no)\n\t\t\t(do_not_autoplace no){h}\n'
             f'\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t){j}\n\t\t\t)\n\t\t)\n')
 
-def derived(name, base, ref, value, fp, lcsc, mpn, mfr, desc, ds="", kw="", refat=(2.032, 0, 90), valat=(0, 0, 90)):
+BASES = {}
+
+def base_field(base, key):
+    """元シンボルの Reference / Value の位置と寄せ方をそのまま使う（違うと回路図で lib_symbol_mismatch になる）"""
+    m = re.search(r'\(property "%s" "[^"]*"\n\t\t\t\(at ([-\d.]+) ([-\d.]+) ([-\d.]+)\)(.*?)\n\t\t\)\n' % key, BASES[base], re.S)
+    j = re.search(r'\(justify ([^)]+)\)', m.group(4))
+    return (m.group(1), m.group(2), m.group(3)), (j.group(1) if j else None)
+
+def derived(name, base, ref, value, fp, lcsc, mpn, mfr, desc, ds="", kw="", refat=None, valat=None):
     s = f'\t(symbol {q(name)}\n\t\t(extends {q(base)})\n'
-    s += prop("Reference", ref, refat, hide=False)
-    s += prop("Value", value, valat, hide=False)
+    (ra, rj), (va, vj) = base_field(base, "Reference"), base_field(base, "Value")
+    s += prop("Reference", ref, ra, hide=False, justify=rj)
+    s += prop("Value", value, va, hide=False, justify=vj)
     s += prop("Footprint", fp)
     s += prop("Datasheet", ds)
     s += prop("Description", desc)
@@ -102,16 +112,15 @@ syms.append(renamed("Device", "D_Schottky", "Base_D_Schottky"))
 syms.append(renamed("Device", "C_Polarized", "Base_C_Polarized_HandSolder").replace("(in_pos_files yes)", "(in_pos_files no)"))
 syms.append(renamed("Device", "Fuse", "Base_Fuse_HandSolder").replace("(in_pos_files yes)", "(in_pos_files no)"))
 syms.append(renamed("Amplifier_Operational", "LM2904", "Base_OpAmp_Dual"))
-syms.append(renamed("Regulator_Linear", "MC78L05_SOT89", "Base_78L05_SOT89"))
 
-FP_R = {"0603": "Resistor_SMD:R_0603_1608Metric", "0805": "Resistor_SMD:R_0805_2012Metric", "1206": "Resistor_SMD:R_1206_3216Metric"}
+FP_R = {"0603": "Resistor_SMD:R_0603_1608Metric", "0805": "Resistor_SMD:R_0805_2012Metric", "1206": "Resistor_SMD:R_1206_3216Metric", "2512": "Resistor_SMD:R_2512_6332Metric"}
 FP_C = {"0603": "Capacitor_SMD:C_0603_1608Metric", "0805": "Capacitor_SMD:C_0805_2012Metric", "1206": "Capacitor_SMD:C_1206_3216Metric", "1210": "Capacitor_SMD:C_1210_3225Metric"}
 
 # (symbol name, value, package, LCSC, MPN, maker, description)
 RES = [
     ("R_3R3_0603", "3.3", "0603", "C22979", "0603WAF330KT5E", "UNI-ROYAL", "3.3Ω ±1% 100mW 0603（出力 RC）"),
     ("R_10R_0805", "10", "0805", "C96347", "RC0805FR-0710RL", "YAGEO", "10Ω ±1% 125mW 0805（スナバ）"),
-    ("R_47R_0603", "47", "0603", "C23182", "0603WAF470JT5E", "UNI-ROYAL", "47Ω ±1% 0603（オペアンプ電源 RC）"),
+    ("R_100R_2512", "100", "2512", "C35218", "25121WF1000T4E", "UNI-ROYAL", "100Ω ±1% 1W 2512（オペアンプ電源 RC。電源投入時の 220µF 充電パルスに耐えるため 2512）"),
     ("R_4k7_0603", "4.7k", "0603", "C23162", "0603WAF4701T5E", "UNI-ROYAL", "4.7kΩ ±1% 0603（SYNC）"),
     ("R_5k6_0603", "5.6k", "0603", "C23189", "0603WAF5601T5E", "UNI-ROYAL", "5.6kΩ ±1% 0603（GAIN 20dB）"),
     ("R_10k_0603", "10k", "0603", "C25804", "0603WAF1002T5E", "UNI-ROYAL", "10kΩ ±1% 0603"),
@@ -151,8 +160,18 @@ syms.append(derived("F_MF-563_T4A", "Base_Fuse_HandSolder", "F", "T4A", "amp:Fus
 syms.append(derived("NE5532DR", "Base_OpAmp_Dual", "U", "NE5532", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", "C7426", "NE5532DR", "Texas Instruments",
                     "デュアル低雑音オペアンプ SOIC-8（差動受け）", ds="https://www.ti.com/lit/ds/symlink/ne5532.pdf", kw="dual opamp",
                     refat=(0, 5.08, 0), valat=(0, -5.08, 0)))
-syms.append(derived("78L05_SOT89", "Base_78L05_SOT89", "U", "78L05", "Package_TO_SOT_SMD:SOT-89-3", "C71136", "78L05G-AB3-R", "UTC",
-                    "5V 100mA レギュレータ SOT-89（1=OUT 2=GND 3=IN）", kw="regulator", refat=(0, 4.445, 0), valat=(0, 3.175, 0)))
+# 78L05 は派生にすると回路図で lib_symbol_mismatch の警告が出たため、標準の MC78L05_SOT89 を丸ごと複製して値を書き換える
+def full_copy(lib, name, new, vals, extra):
+    b = renamed(lib, name, new)
+    for k, v in vals.items():
+        b, n = re.subn(r'(\(property "%s" )"[^"]*"' % k, lambda m: m.group(1) + q(v), b)
+        assert n == 1, k
+    i = b.find('\t\t(symbol "')
+    return b[:i] + "".join(prop(k, v) for k, v in extra.items()) + b[i:]
+syms.append(full_copy("Regulator_Linear", "MC78L05_SOT89", "78L05_SOT89",
+                      {"Value": "78L05", "Datasheet": "https://www.unisonic.com.tw/datasheet/78LXX.pdf",
+                       "Description": "5V 100mA レギュレータ SOT-89（1=OUT 2=GND 3=IN）。UTC 78L05G-AB3-R"},
+                      {"LCSC": "C71136", "MPN": "78L05G-AB3-R", "Manufacturer": "UTC"}))
 
 # TPA3128D2
 L = [("input", "MODSEL", "1"), ("input", "~{SDZ}", "2"), ("open_collector", "~{FAULTZ}", "3"), ("input", "MUTE", "12"), None,

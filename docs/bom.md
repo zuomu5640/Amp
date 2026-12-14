@@ -48,7 +48,7 @@
 | 中点電圧 Vref | 1 | 同上 | 同上 | C336199 | E |
 | 入力のブリーダ | 4 | 100kΩ 1% 0603 | 0603WAF1003T5E（UniRoyal） | C25803 | B |
 | Vref 分圧 | 2 | 10kΩ 1% 0603 | 0603WAF1002T5E | C25804 | B |
-| 電源 RC（R） | 1 | 47Ω 1% 0603 | 0603WAF470JT5E（UniRoyal） | C23182 | B |
+| 電源 RC（R） | 1 | 100Ω 1% 1W 2512 | 25121WF1000T4E（UniRoyal） | C35218 | E |
 | パスコン | 1 | 0.1µF 50V 0603 | CC0603KRX7R9BB104 | C14663 | B |
 
 - オペアンプの電源 RC の 220µF は、手はんだのリード品（2 章）。
@@ -75,7 +75,7 @@
 | C91185（1µF 0805） | 5 | | C15849（1µF 0603） | 3 |
 | C336199（22µF 電解） | 7 | | その他 | 各行の数 |
 
-- Extended の品種は 16 種類（うち C1615 は Preferred Extended）。JLCPCB は Extended 1 品種ごとに取り付け料（1 回の発注で数ドル）がかかる。Preferred Extended は取り付け料がかからない扱いのことが多い。金額は発注画面で確認する。
+- Extended の品種は 17 種類（うち C1615 は Preferred Extended）。JLCPCB は Extended 1 品種ごとに取り付け料（1 回の発注で数ドル）がかかる。Preferred Extended は取り付け料がかからない扱いのことが多い。金額は発注画面で確認する。
 
 ## 2. 手はんだ部品・パネル部品・外装
 
@@ -181,7 +181,7 @@ JLCPCB 公式の部品検索 API（`jlcpcb.com/api/overseas-pcb-order/v1/shoppin
 | C860379 | RT0603BRB073KL | YAGEO | 0603 | Extended | 10,119 | $0.1731 |
 | C336199 | EEEFK1V220R | PANASONIC | SMD,D5xL5.8mm | Extended | 13,278 | $0.1788 |
 | C25803 | 0603WAF1003T5E | UNI-ROYAL(Uniroyal Elec) | 0603 | Basic | 18,004,771 | $0.002 |
-| C23182 | 0603WAF470JT5E | UNI-ROYAL(Uniroyal Elec) | 0603 | Basic | 775,030 | $0.0015 |
+| C35218 | 25121WF1000T4E | UNI-ROYAL(Uniroyal Elec) | 2512 | Extended | 16,578 | $0.0411 |
 | C477447 | TPS3808G01DRVR | Texas Instruments | WSON-6-EP(2x2) | Extended | 2,755 | $0.9804 |
 | C71136 | 78L05G-AB3-R | UTC(Unisonic Tech) | SOT-89-3 | Basic | 297,815 | $0.0773 |
 | C321905 | RS-03K4303FT | FH (Guangdong Fenghua Advanced Tech) | 0603 | Extended | 30,837 | $0.0017 |
