@@ -1,2 +1,7 @@
 # データシート PDF は公開リポジトリに入れない（入手先は README.md）
 docs/datasheets/*.pdf
+# KiCad の個人設定・バックアップ・キャッシュ
+*.kicad_prl
+*-backups/
+fp-info-cache
+*.lck

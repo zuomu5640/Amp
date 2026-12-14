@@ -27,13 +27,13 @@ PC → TRN BlackPearl（USB DAC）の 4.4mm バランス出力 → 自作アン�
 
 - `docs/` 仕様書・工程表・道具の運用ルール
 - （予定）`docs/datasheets/` データシート PDF
-- `hardware/` KiCad プロジェクト（ユーザーが作る）・ライブラリ（`hardware/lib/`、使い方は `hardware/lib/README.md`）
+- `hardware/` KiCad プロジェクト（回路図は Claude が `gen_sch.py` で生成、説明は `hardware/README.md`）・ライブラリ（`hardware/lib/`、使い方は `hardware/lib/README.md`）
 - `reports/`・`research_notes/` 調査レポートとその元メモ
 
 ## 役割分担
 
-- Claude：回路構成、部品表（JLCPCB 部品番号つき）、KiCad ライブラリ、基板外形、配置指示、レビュー
-- ユーザー：KiCad で回路図・基板を作成、最終判断、発注、組み立て
+- Claude：回路構成、部品表（JLCPCB 部品番号つき）、KiCad ライブラリ、回路図（ユーザーの依頼で 12/15 に生成）、基板外形、配置指示、レビュー
+- ユーザー：KiCad で基板を作成、最終判断、発注、組み立て
 
 ## 作業ルール
 
@@ -42,5 +42,5 @@ PC → TRN BlackPearl（USB DAC）の 4.4mm バランス出力 → 自作アン�
 - 表面実装部品は JLCPCB の在庫品から選ぶ
 - メーカー推奨回路・推奨レイアウトに従い、独自の工夫は最小限にする
 - 変更は小さな単位でコミットする
-- `.kicad_sch` / `.kicad_pcb` は書き換えない（作図はユーザーが GUI で行う）
+- `.kicad_pcb` は書き換えない（基板はユーザーが GUI で作る）。`amp.kicad_sch` は `hardware/gen_sch.py` の出力なので、直すときは生成スクリプトを直して作り直す。ユーザーが GUI で回路図を編集し始めたら、以後は生成し直さない（上書きになる）
 - JLCPCB の在庫・LCSC 番号は推測で断定しない。**Claude が JLCPCB 公式の部品検索 API で確認する**（手順は `docs/claude-tooling.md`）。ユーザーに確認作業を回さない
