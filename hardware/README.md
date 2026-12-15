@@ -5,6 +5,9 @@
 - `gen_sch.py`：回路図の生成スクリプト。接続は `docs/circuit.md` と TI EVM（SLOU457）の回路図に基づく。
 - `amp.kicad_pcb`：基板。外形・部品配置・配線・ベタ（GND と +24V）・GND ビア・禁止領域・線幅の決まりを `gen_pcb.py` で生成した（2026-12-15。ユーザーの依頼で配線まで）。説明は `docs/pcb-layout.md`。
 - `gen_pcb.py`：基板の生成スクリプト。回路図から kicad-cli でネットリストを書き出し、部品とネットはそれに従う。配置は中の表 `PLACE`、配線は関数 `route()`、GND ビアの自動配置は `stitch()`。**ユーザーが基板を編集し始めたら実行しない**（上書きになる）。
+- `export_jlc.py`：JLCPCB に上げるファイル（`jlcpcb/` のガーバー zip・BOM・CPL）を作る。KiCad 付属の Python で実行。
+- `check_jlc_stock.py`：`jlcpcb/amp_bom_jlc.csv` の全品種の在庫を JLCPCB の API で確かめる。
+- `print/amp_1to1_top.pdf`：基板の表面の 1:1 印刷用（A4 横、実際のサイズで印刷）。
 - `check_netlist.py`：生成した回路図のネットリストと、正解データ `intended_nets.json` とを照合するスクリプト。
 
 ## 回路図の作り方
