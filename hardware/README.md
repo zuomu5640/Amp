@@ -3,8 +3,8 @@
 - `amp.kicad_pro` / `amp.kicad_sch`：回路図（A3・1 枚）。`amp.pdf` はその PDF。ユーザーの依頼で Claude が `gen_sch.py` で生成した（2026-12-15）。
 - `lib/`：プロジェクト専用ライブラリ（シンボル・フットプリント）。説明は `lib/README.md`。
 - `gen_sch.py`：回路図の生成スクリプト。接続は `docs/circuit.md` と TI EVM（SLOU457）の回路図に基づく。
-- `amp.kicad_pcb`：基板。外形・部品配置・GND ベタ・禁止領域・線幅の決まりを `gen_pcb.py` で生成した（2026-12-15）。配線はユーザーが行う。説明は `docs/pcb-layout.md`。
-- `gen_pcb.py`：基板の生成スクリプト。回路図から kicad-cli でネットリストを書き出し、部品とネットはそれに従う。配置は中の表 `PLACE`。**ユーザーが基板を編集し始めたら実行しない**（上書きになる）。
+- `amp.kicad_pcb`：基板。外形・部品配置・配線・ベタ（GND と +24V）・GND ビア・禁止領域・線幅の決まりを `gen_pcb.py` で生成した（2026-12-15。ユーザーの依頼で配線まで）。説明は `docs/pcb-layout.md`。
+- `gen_pcb.py`：基板の生成スクリプト。回路図から kicad-cli でネットリストを書き出し、部品とネットはそれに従う。配置は中の表 `PLACE`、配線は関数 `route()`、GND ビアの自動配置は `stitch()`。**ユーザーが基板を編集し始めたら実行しない**（上書きになる）。
 - `check_netlist.py`：生成した回路図のネットリストと、正解データ `intended_nets.json` とを照合するスクリプト。
 
 ## 回路図の作り方
@@ -54,7 +54,7 @@ cd hardware
 kicad-cli pcb drc --schematic-parity --severity-all --format json -o <作業フォルダ>/drc.json amp.kicad_pcb
 ```
 
-2026-12-15 の結果：部品 91 個・ネット 61 本が回路図と一致（回路図との照合の問題 0 件）。DRC 違反 0 件。未配線 177 件（配線前なので当然）。
+2026-12-15 の結果（配線後）：部品 91 個・ネット 61 本が回路図と一致（回路図との照合の問題 0 件）。DRC 違反 0 件（警告も 0 件）。未配線 0 件。くわしくは `reports/基板検証_2026-12-15.md`。
 
 ## シミュレーション（`sim/`）
 
