@@ -3,7 +3,8 @@
 - `amp.kicad_pro` / `amp.kicad_sch`：回路図（A3・1 枚）。`amp.pdf` はその PDF。ユーザーの依頼で Claude が `gen_sch.py` で生成した（2026-12-15）。
 - `lib/`：プロジェクト専用ライブラリ（シンボル・フットプリント）。説明は `lib/README.md`。
 - `gen_sch.py`：回路図の生成スクリプト。接続は `docs/circuit.md` と TI EVM（SLOU457）の回路図に基づく。
-- `layout_plan.py`：基板の配置図 `docs/pcb-layout.png` を描くスクリプト（指示書は `docs/pcb-layout.md`）。
+- `amp.kicad_pcb`：基板。外形・部品配置・GND ベタ・禁止領域・線幅の決まりを `gen_pcb.py` で生成した（2026-12-15）。配線はユーザーが行う。説明は `docs/pcb-layout.md`。
+- `gen_pcb.py`：基板の生成スクリプト。回路図から kicad-cli でネットリストを書き出し、部品とネットはそれに従う。配置は中の表 `PLACE`。**ユーザーが基板を編集し始めたら実行しない**（上書きになる）。
 - `check_netlist.py`：生成した回路図のネットリストと、正解データ `intended_nets.json` とを照合するスクリプト。
 
 ## 回路図の作り方
@@ -42,6 +43,18 @@ python -I -X utf8 check_netlist.py <作業フォルダ>/amp.net intended_nets.js
 
 - ERC：違反 0 件（警告も 0 件）。
 - ネットリスト照合：233 ピンすべてが意図どおり。分裂、短絡、未接続のどれもない。
+
+## 基板の生成と検査
+
+ユーザーが GUI で基板を編集し始めたら、以後は作り直さない（上書きになる）。`gen_pcb.py` は pcbnew モジュールを使うので、KiCad 付属の Python で実行する。
+
+```sh
+cd hardware
+"C:/Program Files/KiCad/10.0/bin/python.exe" -I -X utf8 gen_pcb.py     # 基板（amp.kicad_pcb と amp.kicad_pro の基板設定）
+kicad-cli pcb drc --schematic-parity --severity-all --format json -o <作業フォルダ>/drc.json amp.kicad_pcb
+```
+
+2026-12-15 の結果：部品 91 個・ネット 61 本が回路図と一致（回路図との照合の問題 0 件）。DRC 違反 0 件。未配線 177 件（配線前なので当然）。
 
 ## シミュレーション（`sim/`）
 
