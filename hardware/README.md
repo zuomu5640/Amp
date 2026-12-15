@@ -35,10 +35,12 @@ kicad-cli sch export netlist --format kicadsexpr -o <作業フォルダ>/amp.net
 python -I -X utf8 check_netlist.py <作業フォルダ>/amp.net intended_nets.json
 ```
 
-2026-12-15 の結果は次のとおり。
+クラウド環境では、Windows の KiCad の代わりに公式 Docker イメージ `kicad/kicad:10.0.7` の中で同じ手順を実行する。そのとき、環境変数 `KICAD_SHARE=/usr/share/kicad` を設定する（`gen_lib.py`・`gen_sch.py` が標準ライブラリを読む場所）。
+
+2026-12-15 の結果（Rev 0.3：R23 を 510kΩ に変更、SDZ に C24 100nF を追加）は次のとおり。
 
 - ERC：違反 0 件（警告も 0 件）。
-- ネットリスト照合：229 ピンすべてが意図どおり。分裂、短絡、未接続のどれもない。
+- ネットリスト照合：231 ピンすべてが意図どおり。分裂、短絡、未接続のどれもない。
 
 ## シミュレーション（`sim/`）
 

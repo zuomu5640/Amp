@@ -61,8 +61,9 @@
 | 5V レギュレータ | 1 | 入力 30V、100mA、SOT-89 | 78L05G-AB3-R（UTC） | C71136 | B |
 | 78L05 の入出力 | 2 | 1µF 50V 0603 | CL10A105KB8NNNC | C15849 | B |
 | TPS3808 VDD | 1 | 0.1µF 50V 0603 | CC0603KRX7R9BB104 | C14663 | B |
-| SENSE 分圧（上） | 1 | 430kΩ 1% 0603 | RS-03K4303FT | C321905 | E |
+| SENSE 分圧（上） | 1 | 510kΩ 1% 0603（しきい値 約21V。12/15 に 430kΩ から変更） | 0603WAF5103T5E（UniRoyal） | C23192 | B |
 | SENSE 分圧（下） | 1 | 10kΩ 1% 0603 | 0603WAF1002T5E | C25804 | B |
+| SDZ の立ち上がりを緩める | 1 | 0.1µF 50V 0603（SDZ → GND） | CC0603KRX7R9BB104 | C14663 | B |
 | 遅延 CT | 1 | 330nF 25V X7R 0603 | 0603B334K250NT | C1615 | E（Preferred） |
 | 逆接続保護 | 1 | ショットキー 40V 5A、SMA | SS54 | C22452 | B |
 | LED の抵抗 | 1 | 10kΩ 1% 1206（24V で約 58mW） | 1206W4F1002T5E（UniRoyal） | C17902 | B |
@@ -71,11 +72,11 @@
 
 | LCSC | 数 | | LCSC | 数 |
 |---|---|---|---|---|
-| C25804（10kΩ） | 4 | | C14663（0.1µF） | 4 |
+| C25804（10kΩ） | 4 | | C14663（0.1µF） | 5 |
 | C91185（1µF 0805） | 5 | | C15849（1µF 0603） | 3 |
 | C336199（22µF 電解） | 7 | | その他 | 各行の数 |
 
-- Extended の品種は 17 種類（うち C1615 は Preferred Extended）。JLCPCB は Extended 1 品種ごとに取り付け料（1 回の発注で数ドル）がかかる。Preferred Extended は取り付け料がかからない扱いのことが多い。金額は発注画面で確認する。
+- Extended の品種は 16 種類（うち C1615 は Preferred Extended）。JLCPCB は Extended 1 品種ごとに取り付け料（1 回の発注で数ドル）がかかる。Preferred Extended は取り付け料がかからない扱いのことが多い。金額は発注画面で確認する。
 
 ## 2. 手はんだ部品・パネル部品・外装
 
@@ -185,9 +186,11 @@ JLCPCB 公式の部品検索 API（`jlcpcb.com/api/overseas-pcb-order/v1/shoppin
 | C477447 | TPS3808G01DRVR | Texas Instruments | WSON-6-EP(2x2) | Extended | 2,755 | $0.9804 |
 | C71136 | 78L05G-AB3-R | UTC(Unisonic Tech) | SOT-89-3 | Basic | 297,815 | $0.0773 |
 | C321905 | RS-03K4303FT | FH (Guangdong Fenghua Advanced Tech) | 0603 | Extended | 30,837 | $0.0017 |
+| C23192 | 0603WAF5103T5E | UNI-ROYAL(Uniroyal Elec) | 0603 | Basic | 809,693 | — |
 | C1615 | 0603B334K250NT | FH (Guangdong Fenghua Advanced Tech) | 0603 | Preferred Extended | 123,608 | $0.0155 |
 | C22452 | SS54 | MDD(Microdiode Semiconductor) | SMA(DO-214AC) | Basic | 1,113,253 | $0.0435 |
 | C17902 | 1206W4F1002T5E | UNI-ROYAL(Uniroyal Elec) | 1206 | Basic | 1,810,713 | $0.0055 |
 | C46497 | TPA3118D2DAPR | Texas Instruments | HTSSOP-32-EP-6.1mm | Extended | 25,422 | $1.2173 |
 
 - C9904（出力コイルの代替）と C46497（TPA3118D2、予備）は、使うときのための参考。
+- C321905（430kΩ）は 12/15 の変更で使わなくなった。代わりの C23192（510kΩ）は同じ日に API で確認した（単価は未取得）。

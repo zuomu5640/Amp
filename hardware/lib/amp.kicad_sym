@@ -2134,7 +2134,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "R_430k_0603"
+	(symbol "R_510k_0603"
 		(extends "Base_R")
 		(property "Reference" "R"
 			(at 2.032 0 90)
@@ -2146,7 +2146,7 @@
 				)
 			)
 		)
-		(property "Value" "430k"
+		(property "Value" "510k"
 			(at 0 0 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2178,7 +2178,7 @@
 				)
 			)
 		)
-		(property "Description" "430kΩ ±1% 0603（SENSE 分圧 上）"
+		(property "Description" "510kΩ ±1% 0603（SENSE 分圧 上、しきい値 約21V）"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2189,7 +2189,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C321905"
+		(property "LCSC" "C23192"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2200,7 +2200,7 @@
 				)
 			)
 		)
-		(property "MPN" "RS-03K4303FT"
+		(property "MPN" "0603WAF5103T5E"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2211,7 +2211,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "FH"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)

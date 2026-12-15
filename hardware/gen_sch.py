@@ -367,7 +367,7 @@ TXT("約 11.5V（オペアンプ電源の半分）", 46, y + 1.5)
 TXT("遮断 約 7Hz。D 級のスイッチングノイズを除く", 19, y - 0.7)
 
 # ================================================================ 4. ポップ音対策
-TITLE("4. ポップ音対策：電源が約 17.8V を超えて約 1.9 秒後にアンプを起動", 8, 83)
+TITLE("4. ポップ音対策：電源が約 21V を超えて約 1.9 秒後にアンプを起動", 8, 83)
 y = 89
 W((10, y), (17, y)); PWR("+24V", (10, y))
 a, b = two("C20", "amp:C_1u_0603", 13, y + 1.5, "T"); PWR("GND", b)
@@ -383,18 +383,21 @@ vy = u4["1"][1]
 W(u4["1"], (48, vy), (48, vy - 5.5)); PWR("+5V", (48, vy - 5.5))
 a, b = two("C22", "amp:C_100n_0603", 52.5, vy - 4.5, "L")
 W((48, vy - 4.5), a); W(b, (58.5, vy - 4.5), (58.5, vy - 3.5)); PWR("GND", (58.5, vy - 3.5))
-a, b = two("R23", "amp:R_430k_0603", 42, vy - 0.5, "T"); PWR("+24V", a)
+a, b = two("R23", "amp:R_510k_0603", 42, vy - 0.5, "T"); PWR("+24V", a)
 a2, b2 = two("R24", "amp:R_10k_0603", 42, vy + 2.5, "T"); PWR("GND", b2)
 W(b, u4["2"])
-TXT("しきい値 0.405V × (430k+10k)/10k = 17.8V", 28, vy + 8.4)
+TXT("しきい値 0.405V × (510k+10k)/10k = 21.1V", 28, vy + 8.4)
 ca, cb = two("C23", "amp:C_330n_25V_0603", 46, vy + 3.5, "T", vis={"Reference": (1.1, 0.3, "left"), "Value": (1.1, 1.3, "left")}); PWR("GND", cb)
 W(u4["3"], ca)
 NC(u4["4"])
 W(u4["5"], (u4["5"][0], vy + 9), (u4["7"][0], vy + 9), u4["7"]); PWR("GND", (UX, vy + 9))
 a, b = two("R25", "amp:R_10k_0603", 62, vy - 1.5, "T"); PWR("+5V", a)
-W(u4["6"], (66, vy)); LBL("SDZ", (66, vy))
-TXT("5. の SDZ・FAULTZ へ", 63, vy + 1.4)
+W(u4["6"], (70, vy)); LBL("SDZ", (70, vy))
+a, b = two("C24", "amp:C_100n_0603", 68, vy + 1.5, "T"); PWR("GND", b)   # SDZ の立ち上がりを緩める（R25 と 1ms）
+TXT("5. の SDZ・FAULTZ へ", 64, vy + 5.8)
+TXT("C24：立ち上がり 約 5V/ms（定格 10V/ms 以下）", 64, vy + 6.9)
 TXT("遅延 330nF で約 1.9 秒", 28, vy + 9.6)
+TXT("（電源を切るときのポップを小さくするため高め。17.8V だと約 4 倍）", 28, vy + 10.8)
 
 # ------------------------------------------------------------ 接続点（ジャンクション）を自動で打つ
 def on_seg(p, a, b):
@@ -413,7 +416,7 @@ for p, n in sorted(ends.items()):
 
 libsyms = "\t(lib_symbols\n" + "".join(used_libs[k] for k in sorted(used_libs)) + "\t)\n"
 sch = (f'(kicad_sch\n\t(version 20250610)\n\t(generator "amp_gen_sch")\n\t(generator_version "10.0")\n\t(uuid "{ROOT}")\n\t(paper "A3")\n'
-       f'\t(title_block\n\t\t(title "NS-B210 用 D級アンプ（TPA3128D2）")\n\t\t(date "2026-12-15")\n\t\t(rev "0.2")\n'
+       f'\t(title_block\n\t\t(title "NS-B210 用 D級アンプ（TPA3128D2）")\n\t\t(date "2026-12-15")\n\t\t(rev "0.3")\n'
        f'\t\t(comment 1 "回路: docs/circuit.md / 部品: docs/bom.md / gen_sch.py で生成")\n\t)\n'
        + libsyms + "".join(items) +
        f'\t(sheet_instances\n\t\t(path "/"\n\t\t\t(page "1")\n\t\t)\n\t)\n\t(embedded_fonts no)\n)\n')

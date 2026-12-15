@@ -5,7 +5,7 @@
 *  - アダプタ 24V を 10ms で立ち上げ、t=6s で電源スイッチを切る。
 *  - PVCC の負荷：TPA3128D2 無音時 約23mA（1043Ω）、LED 2.4mA、78L05 系 4mA、SENSE 分圧。
 *    合計 約40mA。PVCC のコンデンサは 220µF ×2 ＋ セラミック（450µF）。
-*  - SDZ はこのモデルには入れていない。TPS3808 のしきい値 17.8V を PVCC が
+*  - SDZ はこのモデルには入れていない。TPS3808 のしきい値 21.1V（R23 = 510k）を PVCC が
 *    上下に横切る時刻を ton / toff として測り、その時点の電圧を読む。
 *    オン時は ton + 1.89 秒（遅延）で SDZ が High になる。
 *  - オペアンプは出力が 0.5V 〜 OPA_VCC-1.5V に制限される理想アンプ。
@@ -16,11 +16,13 @@
 *  - DAC を抜いた状態：Rsrc を 1e9 に
 *  - 入力コンデンサのばらつき：C1 = 26.4u、C2 = 17.6u（±20%）
 *
-* 2026-12-15 の結果（DAC 接続、公称値）
-*  ton = 13.7ms、SDZ High 時点（1.903s）の x = -12mV
-*  toff = 6.115s（スイッチを切ってから 115ms）、その時点の x = -0.38V
-*    → アンプ出力では ×10 で 約3.8V（最大音量）。普段の音量（つまみ -15dB）で 約0.7V。
-*  しきい値を 21V にした場合（R23 = 510k 相当）の x = -0.10V（約 1/4）
+* 2026-12-15 の結果（DAC 接続、公称値、ngspice-42）
+*  しきい値 21.1V（Rev 0.3、採用）
+*   ton = 14.4ms、SDZ High 時点（ton + 1.89s）の x = -12mV
+*   toff = 6.047s（スイッチを切ってから 47ms）、その時点の x = -0.098V
+*     → アンプ出力では ×10 で 約1.0V（最大音量）。普段の音量（つまみ -15dB）で 約0.17V。
+*  比較：しきい値 17.8V（Rev 0.2、R23 = 430k）
+*   toff = 6.115s（115ms）、x = -0.38V（出力 約3.8V、普段の音量で 約0.7V）
 .param rsrc=0.12
 Vs src 0 pwl(0 0 10m 0 15m 24)
 S1 src pvcc sw 0 swm
@@ -30,7 +32,7 @@ Cb pvcc 0 450u
 Ramp pvcc 0 1043
 Rled pvcc 0 10k
 Rreg pvcc 0 6k
-Rsen pvcc 0 440k
+Rsen pvcc 0 520k
 * [4] オペアンプ電源と中点電圧
 R20 pvcc opv 100
 C10 opv 0 220u
@@ -59,12 +61,15 @@ C30 top x 1u
 Rin x 0 60k
 .control
 tran 1m 6.5 uic
-meas tran ton when v(pvcc)=17.8 rise=1
-meas tran toff when v(pvcc)=17.8 fall=1
-meas tran x_on find v(x) at=1.903
-meas tran x_off find v(x) when v(pvcc)=17.8 fall=1
-meas tran t21 when v(pvcc)=21 fall=1
-meas tran x21 find v(x) when v(pvcc)=21 fall=1
+* しきい値 21.1V（R23 = 510k、採用）
+meas tran ton when v(pvcc)=21.06 rise=1
+let tsdz = ton + 1.89
+meas tran x_on find v(x) at=tsdz
+meas tran toff when v(pvcc)=21.06 fall=1
+meas tran x_off find v(x) when v(pvcc)=21.06 fall=1
+* 比較：しきい値 17.8V（R23 = 430k、Rev 0.2）
+meas tran toff178 when v(pvcc)=17.8 fall=1
+meas tran x_off178 find v(x) when v(pvcc)=17.8 fall=1
 meas tran vref_run find v(vref) at=5.9
 meas tran opv_run find v(opv) at=5.9
 .endc

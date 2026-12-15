@@ -7,7 +7,7 @@
 	(title_block
 		(title "NS-B210 用 D級アンプ（TPA3128D2）")
 		(date "2026-12-15")
-		(rev "0.2")
+		(rev "0.3")
 		(comment 1 "回路: docs/circuit.md / 部品: docs/bom.md / gen_sch.py で生成")
 	)
 	(lib_symbols
@@ -5627,179 +5627,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "amp:R_430k_0603"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "R"
-				(at 2.032 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "430k"
-				(at 0 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "430kΩ ±1% 0603（SENSE 分圧 上）"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "LCSC" "C321905"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "MPN" "RS-03K4303FT"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Manufacturer" "FH"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "R res resistor"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "R_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "R_430k_0603_0_1"
-				(rectangle
-					(start -1.016 -2.54)
-					(end 1.016 2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "R_430k_0603_1_1"
-				(pin passive line
-					(at 0 3.81 270)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -3.81 90)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "amp:R_4k7_0603"
 			(pin_numbers
 				(hide yes)
@@ -5934,6 +5761,179 @@
 				)
 			)
 			(symbol "R_4k7_0603_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "amp:R_510k_0603"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "510k"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "510kΩ ±1% 0603（SENSE 分圧 上、しきい値 約21V）"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "LCSC" "C23192"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "0603WAF5103T5E"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "UNI-ROYAL"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_510k_0603_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_510k_0603_1_1"
 				(pin passive line
 					(at 0 3.81 270)
 					(length 1.27)
@@ -20318,7 +20318,7 @@
 		)
 		(uuid "7d7f8020-6192-5118-980b-28a6797f9b07")
 	)
-	(text "4. ポップ音対策：電源が約 17.8V を超えて約 1.9 秒後にアンプを起動"
+	(text "4. ポップ音対策：電源が約 21V を超えて約 1.9 秒後にアンプを起動"
 		(exclude_from_sim no)
 		(at 20.32 210.82 0)
 		(effects
@@ -21360,7 +21360,7 @@
 		)
 	)
 	(symbol
-		(lib_id "amp:R_430k_0603")
+		(lib_id "amp:R_510k_0603")
 		(at 106.68 232.41 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -21377,7 +21377,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "430k"
+		(property "Value" "510k"
 			(at 109.47 233.68 0)
 			(effects
 				(font
@@ -21404,7 +21404,7 @@
 				)
 			)
 		)
-		(property "Description" "430kΩ ±1% 0603（SENSE 分圧 上）"
+		(property "Description" "510kΩ ±1% 0603（SENSE 分圧 上、しきい値 約21V）"
 			(at 106.68 232.41 0)
 			(hide yes)
 			(effects
@@ -21413,7 +21413,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C321905"
+		(property "LCSC" "C23192"
 			(at 106.68 232.41 0)
 			(hide yes)
 			(effects
@@ -21422,7 +21422,7 @@
 				)
 			)
 		)
-		(property "MPN" "RS-03K4303FT"
+		(property "MPN" "0603WAF5103T5E"
 			(at 106.68 232.41 0)
 			(hide yes)
 			(effects
@@ -21431,7 +21431,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "FH"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 106.68 232.41 0)
 			(hide yes)
 			(effects
@@ -21691,7 +21691,7 @@
 		)
 		(uuid "9828adb4-d1b5-588e-9bce-ce31c052f694")
 	)
-	(text "しきい値 0.405V × (430k+10k)/10k = 17.8V"
+	(text "しきい値 0.405V × (510k+10k)/10k = 21.1V"
 		(exclude_from_sim no)
 		(at 71.12 255.02 0)
 		(effects
@@ -22135,7 +22135,7 @@
 	)
 	(wire
 		(pts
-			(xy 149.86 233.68) (xy 167.64 233.68)
+			(xy 149.86 233.68) (xy 177.8 233.68)
 		)
 		(stroke
 			(width 0)
@@ -22144,7 +22144,7 @@
 		(uuid "f4ed71cb-8522-51b0-a5fc-8725f64a4774")
 	)
 	(label "SDZ"
-		(at 167.64 233.68 0)
+		(at 177.8 233.68 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -22153,9 +22153,170 @@
 		)
 		(uuid "3b2fa8fe-543b-5b4b-8939-206a662f12b1")
 	)
+	(symbol
+		(lib_id "amp:C_100n_0603")
+		(at 172.72 237.49 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e84d0701-c66e-5fb8-af21-4b737e339463")
+		(property "Reference" "C24"
+			(at 175.51 236.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 175.51 238.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 172.72 237.49 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 172.72 237.49 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "100nF 50V X7R 0603"
+			(at 172.72 237.49 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 172.72 237.49 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 172.72 237.49 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 172.72 237.49 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2951a69d-f335-54a1-a192-caefc5a2e4a1")
+		)
+		(pin "2"
+			(uuid "cb76d5c2-d385-51cf-8397-d8d1daa5dcab")
+		)
+		(instances
+			(project "amp"
+				(path "/d195a04a-0e9c-55c2-aa6c-4e960f882f02"
+					(reference "C24")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 172.72 241.3 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "447f8c47-2480-5493-8e77-798a0dce2a92")
+		(property "Reference" "#PWR057"
+			(at 172.72 241.3 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 172.72 245.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 172.72 241.3 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 172.72 241.3 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
+			(at 172.72 241.3 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5043a655-c3c3-5e19-9b51-51970866f984")
+		)
+		(instances
+			(project "amp"
+				(path "/d195a04a-0e9c-55c2-aa6c-4e960f882f02"
+					(reference "#PWR057")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(text "5. の SDZ・FAULTZ へ"
 		(exclude_from_sim no)
-		(at 160.02 237.24 0)
+		(at 162.56 248.41 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -22163,6 +22324,17 @@
 			(justify left bottom)
 		)
 		(uuid "f9811bff-2a5c-5fba-8064-70f4460c3cf0")
+	)
+	(text "C24：立ち上がり 約 5V/ms（定格 10V/ms 以下）"
+		(exclude_from_sim no)
+		(at 162.56 251.21 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1063652d-b12e-56b5-a251-47fa28dea4a7")
 	)
 	(text "遅延 330nF で約 1.9 秒"
 		(exclude_from_sim no)
@@ -22173,7 +22345,18 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1063652d-b12e-56b5-a251-47fa28dea4a7")
+		(uuid "107012f3-caec-5e32-ae07-1f78fa0cedbc")
+	)
+	(text "（電源を切るときのポップを小さくするため高め。17.8V だと約 4 倍）"
+		(exclude_from_sim no)
+		(at 71.12 261.11 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "66d041d8-0d83-5ccb-8c37-bc156af8e933")
 	)
 	(junction
 		(at 33.02 226.06)
@@ -22336,6 +22519,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "07d6b029-ad78-5356-836d-cb5d8375efc9")
+	)
+	(junction
+		(at 172.72 233.68)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0cfe4ecb-799a-5c0d-9aac-41b8e3fad9f1")
 	)
 	(junction
 		(at 175.26 30.48)
