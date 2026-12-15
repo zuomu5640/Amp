@@ -5,7 +5,7 @@
 # 座標の単位は 2.54mm（1 マス）。接続の正しさは check_netlist.py で intended_nets.json と照合する。
 import io, re, uuid, os, json, math
 
-KI = "C:/Program Files/KiCad/10.0/share/kicad"
+KI = os.environ.get("KICAD_SHARE", "C:/Program Files/KiCad/10.0/share/kicad")  # クラウドでは Docker イメージの /usr/share/kicad
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIB = os.path.join(HERE, "lib", "amp.kicad_sym")
 NS = uuid.UUID("6f1c3b52-6a39-4b0e-9a55-2f7f6c0a1d01")

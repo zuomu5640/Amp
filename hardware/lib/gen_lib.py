@@ -2,7 +2,7 @@
 # 出力: <repo>/hardware/lib/amp.kicad_sym, <repo>/hardware/lib/amp.pretty/*.kicad_mod
 import re, os, sys, io
 
-KI = "C:/Program Files/KiCad/10.0/share/kicad"
+KI = os.environ.get("KICAD_SHARE", "C:/Program Files/KiCad/10.0/share/kicad")  # クラウドでは Docker イメージの /usr/share/kicad
 OUT = sys.argv[1]  # repo/hardware/lib
 os.makedirs(OUT + "/amp.pretty", exist_ok=True)
 
