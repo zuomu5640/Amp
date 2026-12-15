@@ -31,7 +31,8 @@
 | ゲイン 20dB | 1 | 5.6kΩ 1% 0603（GAIN/SLV → GND） | 0603WAF5601T5E（UniRoyal） | C23189 | B | （EVM は 26dB 設定） |
 | SYNC | 1 | 4.7kΩ 1% 0603 | 0603WAF4701T5E（UniRoyal） | C23162 | B | R8（EVM は 0.1%） |
 | SYNC | 1 | 47pF 50V C0G 0603 | CL10C470JB8NNNC（Samsung） | C1671 | B | C27 |
-| SDZ 引き上げ | 1 | 10kΩ 1% 0603（5V へ） | 0603WAF1002T5E（UniRoyal） | C25804 | B | （EVM は 499kΩ → PVCC） |
+| SDZ_DRV 引き上げ | 1 | 22kΩ 1% 0603（5V へ） | 0603WAF2202T5E（UniRoyal） | C31850 | B | （EVM は 499kΩ → PVCC） |
+| SDZ 直列 | 1 | 10kΩ 1% 0603（SDZ_DRV → SDZ） | 0603WAF1002T5E（UniRoyal） | C25804 | B | （TPS3808 の RESET 電流を 5mA 以下に） |
 
 - PVCC の大容量コンデンサ（220µF 35V ×2）は、EVM と同じリード品で、手はんだにする（2 章）。
 - **入っていない EVM の部品**：PLIMIT の半固定抵抗（R4、R6、C23）、MUTE のトランジスタ（Q1、R11、R18）、AM・MODSEL の設定用ヘッダと抵抗、タクトスイッチ、テストピン。この基板では各ピンを GND か GVDD に直結するため。
@@ -63,7 +64,7 @@
 | TPS3808 VDD | 1 | 0.1µF 50V 0603 | CC0603KRX7R9BB104 | C14663 | B |
 | SENSE 分圧（上） | 1 | 510kΩ 1% 0603（しきい値 約21V。12/15 に 430kΩ から変更） | 0603WAF5103T5E（UniRoyal） | C23192 | B |
 | SENSE 分圧（下） | 1 | 10kΩ 1% 0603 | 0603WAF1002T5E | C25804 | B |
-| SDZ の立ち上がりを緩める | 1 | 0.1µF 50V 0603（SDZ → GND） | CC0603KRX7R9BB104 | C14663 | B |
+| SDZ の変化を緩める | 1 | 0.1µF 50V 0603（SDZ → GND） | CC0603KRX7R9BB104 | C14663 | B |
 | 遅延 CT | 1 | 330nF 25V X7R 0603 | 0603B334K250NT | C1615 | E（Preferred） |
 | 逆接続保護 | 1 | ショットキー 40V 5A、SMA | SS54 | C22452 | B |
 | LED の抵抗 | 1 | 10kΩ 1% 1206（24V で約 58mW） | 1206W4F1002T5E（UniRoyal） | C17902 | B |

@@ -1,0 +1,34 @@
+* SDZ の変化の速さと、TPS3808 の RESET ピンに流れる電流（Rev 0.3）
+* 目的：TPA3128D2 の SDZ の絶対最大定格（変化 10V/ms 以下）と、
+*       TPS3808 の RESET ピン電流の絶対最大定格（5mA）を守れているか確かめる。
+*
+* 回路：+5V ─ R25 22k ─ SDZ_DRV（RESET・FAULTZ）─ R26 10k ─ SDZ ─ C24 100n ─ GND
+*  - RESET（オープンドレイン）はオン抵抗 400Ω のスイッチ（VOL 0.4V @ 1mA から見積もり）。
+*  - SDZ の入力は 40kΩ とみなす（2V で 50µA = データシートの IIH 最大。高い電圧ではさらに厳しい側の仮定）。
+*  - t = 20ms で RESET が Low（電源オフ）、40ms で解放（電源オン後の遅延明け）。
+*
+* 2026-12-15 の結果（ngspice-42）
+*  RESET の電流 最大 0.48mA（定格 5mA）
+*  SDZ の立ち下がり 最大 3.3V/ms、立ち上がり 最大 1.5V/ms（定格 10V/ms）
+*  SDZ の High 2.78V（VIH 2V 以上）、Low 0.07V（VIL 0.8V 以下）
+*
+* 実行：ngspice -b sdz_slew.cir（または python -I -X utf8 run_ngspice.py sdz_slew.cir）
+V5 v5 0 5
+R25 v5 drv 22k
+Vr drv rr 0
+S1 rr 0 ctl 0 swm
+Vc ctl 0 pwl(0 0 20m 0 20.001m 1 40m 1 40.001m 0)
+.model swm sw(vt=0.5 ron=400 roff=1e12)
+R26 drv sdz 10k
+C24 sdz 0 100n
+Rin sdz 0 40k
+.control
+tran 1u 60m
+let dv = deriv(v(sdz))/1000
+meas tran ireset_max max i(vr) from=19m to=40m
+meas tran slew_fall min dv from=19.9m to=30m
+meas tran slew_rise max dv from=40.01m to=60m
+meas tran vhigh find v(sdz) at=19m
+meas tran vlow find v(sdz) at=39m
+.endc
+.end
