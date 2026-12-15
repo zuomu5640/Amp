@@ -17,11 +17,14 @@
 *  - 入力コンデンサのばらつき：C1 = 26.4u、C2 = 17.6u（±20%）
 *
 * 2026-12-15 の結果（DAC 接続、公称値、ngspice-42）
-*  しきい値 21.1V（Rev 0.3、採用）
-*   ton = 14.4ms、SDZ High 時点（ton + 1.89s）の x = -12mV
-*   toff = 6.047s（スイッチを切ってから 47ms）、その時点の x = -0.098V
-*     → アンプ出力では ×10 で 約1.0V（最大音量）。普段の音量（つまみ -15dB）で 約0.17V。
-*  比較：しきい値 17.8V（Rev 0.2、R23 = 430k）
+*  Rev 0.3（しきい値 21.1V、VREF = 1k/1k + 220µF、採用）
+*   ton = 14.4ms、SDZ High 時点（ton + 1.89s）の x = -3.3mV
+*   toff = 6.036s（スイッチを切ってから 36ms）、その時点の x = -0.071V
+*     → アンプ出力では ×10 で 約0.7V（最大音量）。普段の音量（つまみ -15dB）で 約0.13V。
+*   運転中の OPA_VCC = 22.1V、VREF = 11.0V
+*  途中の案（しきい値 21.1V、VREF = 10k/10k + 22µF）
+*   x_on = -12mV、toff = 47ms、x_off = -0.098V
+*  Rev 0.2（しきい値 17.8V、R23 = 430k、VREF = 10k/10k + 22µF）
 *   toff = 6.115s（115ms）、x = -0.38V（出力 約3.8V、普段の音量で 約0.7V）
 .param rsrc=0.12
 Vs src 0 pwl(0 0 10m 0 15m 24)
@@ -37,9 +40,9 @@ Rsen pvcc 0 520k
 R20 pvcc opv 100
 C10 opv 0 220u
 Rop opv 0 2.75k
-R21 opv vref 10k
-R22 vref 0 10k
-C12 vref 0 22u
+R21 opv vref 1k
+R22 vref 0 1k
+C12 vref 0 220u
 * DAC（無信号）
 Vdp inp 0 0
 Vdn inn 0 0

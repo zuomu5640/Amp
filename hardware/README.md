@@ -37,7 +37,7 @@ python -I -X utf8 check_netlist.py <作業フォルダ>/amp.net intended_nets.js
 
 クラウド環境では、Windows の KiCad の代わりに公式 Docker イメージ `kicad/kicad:10.0.7` の中で同じ手順を実行する。そのとき、環境変数 `KICAD_SHARE=/usr/share/kicad` を設定する（`gen_lib.py`・`gen_sch.py` が標準ライブラリを読む場所）。
 
-2026-12-15 の結果（Rev 0.3：R23 を 510kΩ に変更、SDZ に R26・C24 を追加して SDZ_DRV と分離）は次のとおり。
+2026-12-15 の結果（Rev 0.3：R23 を 510kΩ に変更、SDZ に R26・C24 を追加して SDZ_DRV と分離、Vref を 1kΩ ＋ 220µF に変更）は次のとおり。
 
 - ERC：違反 0 件（警告も 0 件）。
 - ネットリスト照合：233 ピンすべてが意図どおり。分裂、短絡、未接続のどれもない。
@@ -49,6 +49,7 @@ KiCad 同梱の `ngspice.dll` で回路の一部を検算するデッキ。`run_
 - `diff_receiver_ac.cir`：差動受けの周波数特性
 - `power_on_off.cir`：電源オン・オフ時のアンプ入力の電圧（ポップ音の目安）
 - `output_filter_ac.cir`：出力 LC フィルタの周波数特性
+- `vref_cmrr_ac.cir`：差動受けの同相除去（CMRR）と VREF のインピーダンス（ngspice 単体でも動く）
 - `sdz_slew.cir`：SDZ の変化の速さと、TPS3808 の RESET ピンの電流（ngspice 単体で `ngspice -b` でも動く）
 
 2026-12-15 の検証結果は `reports/回路図検証_2026-12-15.md`。

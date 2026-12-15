@@ -1,0 +1,53 @@
+* 差動受けの同相除去（CMRR）と、中点電圧 VREF のインピーダンスの関係（Rev 0.3）
+* 目的：VREF の分圧抵抗と C12 の値で、50Hz・100Hz のハム（同相の電圧）をどれだけ打ち消せるかを見る。
+*
+* 仮定
+*  - 抵抗は理想（0.1% のばらつきは入れない）。オペアンプは理想（利得 1e6）。
+*  - L・R の 2 チャンネルが同じ VREF につながる。同相の電圧 1V を L の両方の線に加えたときの出力を見る。
+*  - 差動のゲインは 0.3 倍（−10.46dB）。CMRR = −10.46dB − 同相ゲイン。
+*  - オペアンプ電源（OPA_VCC）は理想電圧源とする。
+*
+* 変えてみる値：下の .param（Rev 0.2 までは r21 = r22 = 10k、c12 = 22u）
+*
+* 2026-12-15 の結果（ngspice-42、同相ゲイン → CMRR）
+*  1kΩ ＋ 220µF（採用）：  50Hz −59.1dB → 48.6dB、100Hz −65.1dB → 54.6dB
+*  10kΩ ＋ 22µF（旧）：   50Hz −39.1dB → 28.6dB、100Hz −45.0dB → 34.6dB
+*
+* 実行：ngspice -b vref_cmrr_ac.cir
+.param r21=1k r22=1k c12=220u
+Vcm cm 0 dc 0 ac 1
+Vopv opv 0 dc 22
+R21 opv vref {r21}
+R22 vref 0 {r22}
+C12 vref 0 {c12}
+* L チャンネル（両方の線に同相の電圧）
+C1 acp cm 22u
+C2 acn cm 22u
+R10 acp dp 10k
+R11 dp vref 3k
+R12 acn dn 10k
+R13 dn pre 3k
+E1 pre 0 dp dn 1e6
+* R チャンネル（入力は GND、VREF の負荷として入れる）
+C3 arp 0 22u
+C4 arn 0 22u
+R14 arp drp 10k
+R15 drp vref 3k
+R16 arn drn 10k
+R17 drn prer 3k
+E2 prer 0 drp drn 1e6
+.control
+ac dec 50 10 10k
+meas ac cm50 find vdb(pre) at=50
+meas ac cm100 find vdb(pre) at=100
+meas ac cm1k find vdb(pre) at=1000
+alterparam r21=10k
+alterparam r22=10k
+alterparam c12=22u
+reset
+ac dec 50 10 10k
+meas ac old_cm50 find vdb(pre) at=50
+meas ac old_cm100 find vdb(pre) at=100
+meas ac old_cm1k find vdb(pre) at=1000
+.endc
+.end

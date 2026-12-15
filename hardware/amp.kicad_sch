@@ -5281,6 +5281,179 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "amp:R_1k_1206"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "1k"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "1kΩ ±1% 250mW 1206（Vref 分圧。約 0.12W）"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "LCSC" "C4410"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "1206W4F1001T5E"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "UNI-ROYAL"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_1k_1206_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1k_1206_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "amp:R_22k_0603"
 			(pin_numbers
 				(hide yes)
@@ -20012,7 +20185,7 @@
 		)
 	)
 	(symbol
-		(lib_id "amp:R_10k_0603")
+		(lib_id "amp:R_1k_1206")
 		(at 99.06 184.15 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -20029,7 +20202,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "1k"
 			(at 101.85 185.42 0)
 			(effects
 				(font
@@ -20038,7 +20211,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
 			(at 99.06 184.15 0)
 			(hide yes)
 			(effects
@@ -20056,7 +20229,7 @@
 				)
 			)
 		)
-		(property "Description" "10kΩ ±1% 0603"
+		(property "Description" "1kΩ ±1% 250mW 1206（Vref 分圧。約 0.12W）"
 			(at 99.06 184.15 0)
 			(hide yes)
 			(effects
@@ -20065,7 +20238,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C4410"
 			(at 99.06 184.15 0)
 			(hide yes)
 			(effects
@@ -20074,7 +20247,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1002T5E"
+		(property "MPN" "1206W4F1001T5E"
 			(at 99.06 184.15 0)
 			(hide yes)
 			(effects
@@ -20108,7 +20281,7 @@
 		)
 	)
 	(symbol
-		(lib_id "amp:R_10k_0603")
+		(lib_id "amp:R_1k_1206")
 		(at 99.06 191.77 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -20125,7 +20298,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "1k"
 			(at 101.85 193.04 0)
 			(effects
 				(font
@@ -20134,7 +20307,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
 			(at 99.06 191.77 0)
 			(hide yes)
 			(effects
@@ -20152,7 +20325,7 @@
 				)
 			)
 		)
-		(property "Description" "10kΩ ±1% 0603"
+		(property "Description" "1kΩ ±1% 250mW 1206（Vref 分圧。約 0.12W）"
 			(at 99.06 191.77 0)
 			(hide yes)
 			(effects
@@ -20161,7 +20334,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C4410"
 			(at 99.06 191.77 0)
 			(hide yes)
 			(effects
@@ -20170,7 +20343,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1002T5E"
+		(property "MPN" "1206W4F1001T5E"
 			(at 99.06 191.77 0)
 			(hide yes)
 			(effects
@@ -20269,7 +20442,7 @@
 		)
 	)
 	(symbol
-		(lib_id "amp:CP_22u_35V_SMD")
+		(lib_id "amp:CP_220u_35V_THT")
 		(at 111.76 191.77 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -20286,7 +20459,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 35V"
+		(property "Value" "220u 35V"
 			(at 114.55 193.04 0)
 			(effects
 				(font
@@ -20295,7 +20468,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:CP_Elec_5x5.8"
+		(property "Footprint" "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
 			(at 111.76 191.77 0)
 			(hide yes)
 			(effects
@@ -20313,7 +20486,7 @@
 				)
 			)
 		)
-		(property "Description" "22µF 35V 電解 表面実装 φ5×5.8（直流カット・Vref）"
+		(property "Description" "220µF 35V 105℃ 低ESR φ8×11.5 リード（手はんだ、秋月 102718）"
 			(at 111.76 191.77 0)
 			(hide yes)
 			(effects
@@ -20322,7 +20495,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C336199"
+		(property "LCSC" ""
 			(at 111.76 191.77 0)
 			(hide yes)
 			(effects
@@ -20331,7 +20504,7 @@
 				)
 			)
 		)
-		(property "MPN" "EEE-FK1V220R"
+		(property "MPN" "35ZLH220MEFC8X11.5"
 			(at 111.76 191.77 0)
 			(hide yes)
 			(effects
@@ -20340,7 +20513,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Panasonic"
+		(property "Manufacturer" "Rubycon"
 			(at 111.76 191.77 0)
 			(hide yes)
 			(effects
@@ -20459,7 +20632,7 @@
 		)
 		(uuid "3b2fa8fe-543b-5b4b-8939-206a662f12b1")
 	)
-	(text "約 11.5V（オペアンプ電源の半分）"
+	(text "約 11V（オペアンプ電源の半分）"
 		(exclude_from_sim no)
 		(at 116.84 184.15 0)
 		(effects
