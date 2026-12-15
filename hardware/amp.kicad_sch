@@ -22612,7 +22612,7 @@
 		)
 		(uuid "f9811bff-2a5c-5fba-8064-70f4460c3cf0")
 	)
-	(text "SDZ の変化 約 5V/ms 以下（定格 10V/ms）"
+	(text "SDZ の変化 最大 約 3.3V/ms（定格 10V/ms）"
 		(exclude_from_sim no)
 		(at 157.48 251.21 0)
 		(effects
@@ -22623,7 +22623,7 @@
 		)
 		(uuid "1063652d-b12e-56b5-a251-47fa28dea4a7")
 	)
-	(text "RESET の電流 約 0.7mA 以下（定格 5mA）"
+	(text "RESET の電流 最大 約 0.5mA（定格 5mA）"
 		(exclude_from_sim no)
 		(at 157.48 254.0 0)
 		(effects
