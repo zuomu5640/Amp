@@ -3,6 +3,7 @@
 - `amp.kicad_pro` / `amp.kicad_sch`：回路図（A3・1 枚）。`amp.pdf` はその PDF。ユーザーの依頼で Claude が `gen_sch.py` で生成した（2026-12-15）。
 - `lib/`：プロジェクト専用ライブラリ（シンボル・フットプリント）。説明は `lib/README.md`。
 - `gen_sch.py`：回路図の生成スクリプト。接続は `docs/circuit.md` と TI EVM（SLOU457）の回路図に基づく。
+- `layout_plan.py`：基板の配置図 `docs/pcb-layout.png` を描くスクリプト（指示書は `docs/pcb-layout.md`）。
 - `check_netlist.py`：生成した回路図のネットリストと、正解データ `intended_nets.json` とを照合するスクリプト。
 
 ## 回路図の作り方
