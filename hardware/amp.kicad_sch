@@ -8258,7 +8258,7 @@
 			)
 		)
 	)
-	(text "逆接続のとき F1 を切る"
+	(text "逆接続のとき約 −0.5V に抑える"
 		(exclude_from_sim no)
 		(at 74.93 42.93 0)
 		(effects
@@ -15191,7 +15191,7 @@
 			)
 		)
 	)
-	(text "ミュートなし・BD 変調・"
+	(text "ミュートなし・低アイドル損失・"
 		(exclude_from_sim no)
 		(at 217.17 149.1 0)
 		(effects
