@@ -8,6 +8,7 @@ YAMAHA NS-B210 を自宅で PC スピーカーとして鳴らすための、ア�
 PC → TRN BlackPearl（USB DAC）の 4.4mm バランス出力 → 自作アンプ（約20W×2ch、DC24V ACアダプタ電源）→ NS-B210。
 
 - 仕様・決定事項：`docs/spec.md`（作業前に必ず読む）
+- 箱の入出力・箱の中の配線・パネルの穴・ケースの GND：`docs/wiring.md`
 - 工程表：`docs/schedule.md`
 - 使う道具・使わない道具：`docs/claude-tooling.md`（ERC/DRC・データシート・BOM 検査の前に必ず読む）
 - タスク：GitHub Issue

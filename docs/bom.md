@@ -96,7 +96,7 @@
 | オペアンプ電源の RC | 1 | 同上 | 同上 | ¥20 | | |
 | 中点電圧 Vref（C12） | 1 | 同上 | 同上 | ¥20 | | 12/15 に表面実装 22µF から変更（合計 4 個） |
 | ヒューズホルダー | 1 | MF-563（基板用、5×20mm） | [秋月](https://akizukidenshi.com/catalog/g/g114929/) | ¥70 | 1,753 | |
-| ヒューズ | 2 | SCHURTER 0034.3123（T4A 250V、5×20、タイムラグ） | [Digi-Key](https://www.digikey.jp/ja/products/result?keywords=0034.3123) | ¥255 | 3,885 | 1 本は予備。**注文前に、リード線なしのカートリッジ品か確認する**（リード付きはホルダーに入らない） |
+| ヒューズ | 2 | ミゼット管 φ5.2×20、250V 4A、リード線なし。冨士端子 FGMB250V4A（B種）。店にタイムラグ 4A があればそれ。4A がなければ 5A（FGMB250V5A） | マルツ店頭（通販のページは [40595](https://www.marutsu.co.jp/pc/i/40595/)） | 約¥50 | 未確認（マルツは自動アクセス拒否） | 1 本は予備。12/16 に変更：千石の Littelfuse 0215004.MXP が買えなかったので、マルツの店頭で買う。B種でよい理由は `docs/order-1220.md` |
 | XH ポスト 2P（J3、LED） | 1 | B2B-XH-A(LF)(SN)（10 個入） | [秋月 112247](https://akizukidenshi.com/catalog/g/g112247/) | ¥10 | 103,109 | |
 | XH ポスト 5P（J5、ボリューム） | 1 | B5B-XH-A(LF)(SN)（10 個入） | [秋月 112250](https://akizukidenshi.com/catalog/g/g112250/) | ¥15 | 20,311 | |
 | XH ハウジング 2P | 1 | XHP-2（10 個入） | [秋月 112255](https://akizukidenshi.com/catalog/g/g112255/) | ¥5 | 97,733 | |
@@ -111,7 +111,7 @@
 | つまみ（**確定**、2026-12-15） | 1 | サトーパーツ K-59-M-AG（φ30×16mm、アルミ削り出し、シルバー、イモネジ固定、天面スピン加工） | [秋月](https://akizukidenshi.com/catalog/g/g112530/) | ¥1,450 | 65 | 寸法と固定方法は合う。**指示線の有無は未確認、仕上げはヘアラインではない**（仕様書の好みとの違いは承知の上で採用）。ケースの高さ 43.6mm に対し、中央に付けると上下に約 6.8mm 余る。外した案 B：Cliff FC7254（φ25、指示線あり、外周ローレット、Digi-Key ¥906） |
 | 電源スイッチ | 1 | 1MS1-T1-B1-M1-Q-N（トグル、28VDC 5A、取付穴 6.35mm） | [秋月](https://akizukidenshi.com/catalog/g/g103774/) | ¥160 | 19,862 | DC 定格が明記されているもの。3 端子のうち 2 端子を使う |
 | DC ジャック | 1 | マル信 MJ-14SH（2.1mm、DC24V 3A、M8 ナット、樹脂ボディ） | [秋月](https://akizukidenshi.com/catalog/g/g131449/) | ¥190 | 1,768 | 定格は[資料](https://akizukidenshi.com/goodsaffix/MJ-14_5_SH.pdf)で確認。よく使われる MJ-10A などは 1A 以下で不可 |
-| 電源 LED | 1 | 3mm 赤 OSR5JA3Z74A ＋ 薄型リング LED-3 ＋ 金具 SPK-4X20S-NI | 秋月（[LED](https://akizukidenshi.com/catalog/g/g111577/)、[リング](https://akizukidenshi.com/catalog/g/g105099/)、[金具](https://akizukidenshi.com/catalog/g/g105101/)） | 約¥90 | あり | 24V から 10kΩ で約 2mA |
+| 電源 LED（パネル穴 φ3.0、`docs/wiring.md` 4.5） | 1 | 3mm 赤 OSR5JA3Z74A ＋ 薄型リング LED-3 ＋ 金具 SPK-4X20S-NI | 秋月（[LED](https://akizukidenshi.com/catalog/g/g111577/)、[リング](https://akizukidenshi.com/catalog/g/g105099/)、[金具](https://akizukidenshi.com/catalog/g/g105101/)） | 約¥90 | あり | 24V から 10kΩ で約 2mA |
 | スピーカー端子 | 4 | MB-124-N（赤 2、黒 2） | 秋月（[赤](https://akizukidenshi.com/catalog/g/g114241/)、[黒](https://akizukidenshi.com/catalog/g/g114242/)） | ¥130 | 2,000 以上 | パネルの表裏とも ABS の絶縁座つき（[図面](https://akizukidenshi.com/goodsaffix/MB-124.pdf)）。**BTL の－端子をケースから絶縁できる**。パネル穴 約 φ8.3mm |
 
 ### 外装・電源
@@ -135,7 +135,7 @@
 - 前面：ボリューム本体 φ16mm を高さの中央に付けると、上下に約 11mm ずつ余る。電源スイッチと LED は問題なし。
 - 基板：99.6×115mm、いちばん下の溝に差す（`docs/pcb-layout.md`）。**前面パネルの部品の下（前側 20mm）は高さ 4mm 以下の部品だけ**にする（220µF 電解は高さ 11.5mm なので置かない）。
 - 4.4mm ジャック NBA1-24-001 は基板取付で、穴の中心は基板面から 3.25mm。背面パネルの穴の高さは、基板を差す溝の高さで決まる。
-- 熱：ケースが小さいので、背面パネルか上面に通気穴をあける（`docs/amp-ic-selection.md` の熱の見積もりはケース内 40℃ が前提）。
+- 熱：通気穴はあけない（2026-12-16 決定、`docs/wiring.md` 6 章。普段の発熱は約 2W で、温度上昇は 5℃ ほど）。上面が熱くなるようなら、背面の上の端に φ4 を数個追加する。
 
 検討して外した候補：
 
